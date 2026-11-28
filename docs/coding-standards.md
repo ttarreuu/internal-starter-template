@@ -20,9 +20,10 @@ Lint and format rules are enforced by `core/configs/eslint.js` and `core/configs
 ```text
 src/features/<feature>/
 ├── schema.ts      Zod schemas + inferred types (shared by client and server)
-├── service.ts     business logic; takes plain input, throws AppError; no Request/Response
-├── repository.ts  Prisma queries only (optional; inline in service while small)
-├── actions.ts     'use server' actions: auth check → parseInput → service
+├── service.ts     createXService(deps): business rules + permission checks; takes `actor`, throws AppError; no Request/Response
+├── repository.ts  interface + Prisma implementation (the service depends on the interface)
+├── server.ts      wires the service with real deps (db, audit); import this from pages/actions/routes
+├── actions.ts     'use server' actions: requireUser → parseInput → service → revalidate/redirect
 ├── components/    UI for this feature
 └── service.test.ts
 ```

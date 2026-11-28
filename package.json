@@ -8,6 +8,7 @@
   },
   "workspaces": [
     "core",
+    "modules",
     "starters/*"
   ],
   "scripts": {

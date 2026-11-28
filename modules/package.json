@@ -1,0 +1,42 @@
+{
+  "name": "@webscale/modules",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Reusable feature modules. Interfaces + pure logic; SDKs only in adapter files.",
+  "exports": {
+    "./auth": "./auth/index.ts",
+    "./auth/supabase": "./auth/supabase.ts",
+    "./rbac": "./rbac/index.ts",
+    "./audit-log": "./audit-log/index.ts",
+    "./notification": "./notification/index.ts"
+  },
+  "scripts": {
+    "lint": "eslint .",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run"
+  },
+  "dependencies": {
+    "@webscale/core": "workspace:*",
+    "zod": "^4.6.7"
+  },
+  "peerDependencies": {
+    "@supabase/ssr": ">=0.12",
+    "@supabase/supabase-js": "^2.114.0"
+  },
+  "peerDependenciesMeta": {
+    "@supabase/ssr": {
+      "optional": true
+    },
+    "@supabase/supabase-js": {
+      "optional": true
+    }
+  },
+  "devDependencies": {
+    "@supabase/ssr": "^0.12.7",
+    "@supabase/supabase-js": "^2.119.2",
+    "@types/node": "^24.0.0",
+    "typescript": "~6.0.3",
+    "vitest": "^5.1.2"
+  }
+}

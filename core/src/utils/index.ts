@@ -88,3 +88,29 @@ export function paginated<T>(items: T[], total: number, params: PaginationParams
 export function assertNever(value: never): never {
   throw new Error(`Unexpected value: ${String(value)}`);
 }
+
+// ---------- CSV ----------
+
+export interface CsvColumn<T> {
+  header: string;
+  value: (row: T) => string | number | boolean | Date | null | undefined;
+}
+
+/**
+ * Builds RFC 4180 CSV (CRLF, quoted when needed) with a UTF-8 BOM so Excel opens
+ * Indonesian characters correctly. Cells starting with = + - @ are prefixed with '
+ * to block spreadsheet formula injection.
+ */
+export function toCsv<T>(rows: T[], columns: CsvColumn<T>[]): string {
+  const escape = (raw: unknown): string => {
+    if (raw === null || raw === undefined) return '';
+    let text = raw instanceof Date ? raw.toISOString() : String(raw);
+    if (typeof raw === 'string' && /^[=+\-@\t\r]/.test(text)) text = `'${text}`;
+    return /[",\r\n]/.test(text) ? `"${text.replace(/"/g, '""')}"` : text;
+  };
+  const lines = [
+    columns.map((c) => escape(c.header)).join(','),
+    ...rows.map((row) => columns.map((c) => escape(c.value(row))).join(',')),
+  ];
+  return `\uFEFF${lines.join('\r\n')}\r\n`;
+}
