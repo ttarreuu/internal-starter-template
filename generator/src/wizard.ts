@@ -9,11 +9,11 @@ import * as p from '@clack/prompts';
 import { assertOutsideRepo, assertTargetUsable } from './generate';
 import { toSlug, validateSlug, type StarterId } from './transform';
 
-/** Menu order and labels shown to the user. */
-export const WIZARD_TYPES: { id: StarterId; label: string }[] = [
-  { id: 'marketing-website', label: 'Marketing Website' },
-  { id: 'ecommerce', label: 'E-commerce' },
-  { id: 'web-application', label: 'Web Application' },
+/** Menu order, labels, and the example name shown (dimmed) in the name prompt. */
+export const WIZARD_TYPES: { id: StarterId; label: string; example: string }[] = [
+  { id: 'marketing-website', label: 'Marketing Website', example: 'webscale-agency' },
+  { id: 'ecommerce', label: 'E-commerce', example: 'webscale-store' },
+  { id: 'web-application', label: 'Web Application', example: 'webscale-app' },
 ];
 
 export const DEFAULT_DESTINATION = '../';
@@ -86,12 +86,19 @@ export function validateDestination(
 export function formatSummary(answers: WizardAnswers): string {
   const label = WIZARD_TYPES.find((t) => t.id === answers.starterId)?.label ?? answers.starterId;
   return [
-    `Website type:   ${label} (${answers.starterId})`,
-    `Customer name:  ${answers.displayName}`,
-    `Project folder: ${answers.slug}`,
-    `Destination:    ${answers.destination}`,
-    `Full path:      ${answers.targetDir}`,
+    `  Website type    ${label}`,
+    `  Name            ${answers.displayName}`,
+    `  Folder          ${answers.slug}`,
+    `  Full path       ${answers.targetDir}`,
   ].join('\n');
+}
+
+/**
+ * Plain prompts: no guide line down the left and no boxes.
+ * Applied globally because @clack/prompts reads it from shared settings.
+ */
+export function usePlainStyle(): void {
+  p.updateSettings({ withGuide: false });
 }
 
 /** Runs the interactive flow. Returns null when the user cancels; nothing is written in that case. */
@@ -105,7 +112,9 @@ export async function runWizard(
     return null;
   };
 
-  p.intro('create-webscale', io);
+  usePlainStyle();
+  const out = options.output ?? process.stdout;
+  out.write('\ncreate-webscale\n\n');
 
   let starterId = prefill.starterId;
   if (!starterId) {
@@ -127,7 +136,7 @@ export async function runWizard(
     const answer = await p.text({
       ...io,
       message: 'Customer / Project Name',
-      placeholder: 'ABC Digital Agency',
+      placeholder: WIZARD_TYPES.find((t) => t.id === starterId)?.example,
       initialValue: displayName,
       validate: validateDisplayName,
     });
@@ -168,7 +177,7 @@ export async function runWizard(
     targetDir: resolve(options.cwd, destination, slug),
   };
 
-  p.note(formatSummary(answers), 'Summary', io);
+  out.write(`\nSummary\n${formatSummary(answers)}\n\n`);
   const ok = await p.confirm({
     ...io,
     message: 'Do you want to generate this project?',

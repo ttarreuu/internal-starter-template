@@ -14,8 +14,8 @@ bun run new -- ../acme-store --type ecommerce --name "Acme Store" --yes   # no p
 Interactive mode (a terminal, no `--yes`):
 
 1. **Website type**: arrow keys + Enter. Marketing Website · E-commerce · Web Application.
-2. **Customer / Project Name**, e.g. `ABC Digital Agency`.
-3. **Project Folder Name**: defaults to the name in kebab-case (`abc-digital-agency`).
+2. **Customer / Project Name**: the dimmed example depends on the type (`webscale-agency`, `webscale-store`, `webscale-app`).
+3. **Project Folder Name**: defaults to the name in kebab-case (`Webscale Agency` → `webscale-agency`).
 4. **Destination Directory**: defaults to `../` (relative to where you run it; from the repo root that's next to the repo).
 5. **Summary + "Do you want to generate this project?"**: No (or Ctrl+C at any step) exits without creating files.
 

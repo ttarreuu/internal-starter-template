@@ -9,7 +9,6 @@ import { spawnSync } from 'node:child_process';
 import { existsSync, readFileSync } from 'node:fs';
 import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import * as p from '@clack/prompts';
 import { assertOutsideRepo, assertTargetUsable, generate } from './generate';
 import {
   resolveStarterId,
@@ -198,28 +197,11 @@ async function main() {
     'Open the folder in Claude Code; CLAUDE.md and .claude/skills are already set up.';
   const problem = failures.length ? `${failures.join(' and ')} failed (see above)` : '';
 
-  if (interactive) {
-    const label = WIZARD_TYPES.find((t) => t.id === answers.starterId)?.label;
-    p.note(
-      [
-        `Customer:  ${answers.displayName}`,
-        `Starter:   ${label} (${answers.starterId})`,
-        `Path:      ${answers.targetDir}`,
-        '',
-        'Next steps:',
-        ...nextSteps.map((s) => `  ${s}`),
-      ].join('\n'),
-      problem ? 'Project generated with problems' : 'Project generated',
-    );
-    if (problem) p.log.warn(problem);
-    p.outro(closing);
-  } else {
-    console.info(
-      problem ? `\nProject generated, but ${problem}. Next steps:\n` : `\nDone. Next steps:\n`,
-    );
-    for (const step of nextSteps) console.info(`  ${step}`);
-    console.info(`\n${closing}\n`);
-  }
+  console.info(
+    problem ? `\nProject generated, but ${problem}. Next steps:\n` : `\nDone. Next steps:\n`,
+  );
+  for (const step of nextSteps) console.info(`  ${step}`);
+  console.info(`\n${closing}\n`);
   if (failures.length) process.exitCode = 1;
 }
 

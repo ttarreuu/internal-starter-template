@@ -100,7 +100,7 @@ describe('validators', () => {
       destination: '../',
       targetDir: '/x/toko-batik',
     });
-    expect(summary).toContain('E-commerce (ecommerce)');
+    expect(summary).toContain('E-commerce');
     expect(summary).toContain('/x/toko-batik');
   });
 });
@@ -125,6 +125,9 @@ describe('runWizard', () => {
     });
     expect(screen).toContain('Do you want to generate this project?');
     expect(screen).toContain(join(base, 'abc-digital-agency'));
+    // Plain style: no guide line or boxes, type-specific example name.
+    expect(screen).not.toMatch(/[│┌└┐┘─]/);
+    expect(screen).toContain('webscale-store');
   });
 
   it('offers the three types in order', async () => {
