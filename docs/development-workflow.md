@@ -18,7 +18,7 @@ bun /path/to/webscale-internal/generator/src/index.ts
 create-webscale
 ```
 
-The CLI asks for type, directory and display name, installs dependencies and makes the first commit, then prints the next steps (env, database). Details: `generator/README.md`.
+The CLI shows an interactive menu (website type, customer / project name, folder name, destination, then a summary to confirm), installs dependencies and makes the first commit (skip with `--no-install` / `--no-git`), then prints the next steps (env, database). Details: `generator/README.md`.
 
 Then create the customer's GitHub repo and push. Open the project in Claude Code: its `CLAUDE.md` and `.claude/skills/` are ready.
 

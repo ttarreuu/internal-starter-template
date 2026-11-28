@@ -12,7 +12,7 @@ Foundation for building Webscale.id customer projects: shared core, reusable mod
 
 ```bash
 bun install                                   # once, in this repo
-bun run new -- ../acme-store                  # interactive: type, display name, install, git
+bun run new                                   # interactive menu: type, name, folder, destination, confirm
 bun run new -- ../acme-store --type ecommerce --name "Acme Store" --yes
 ```
 

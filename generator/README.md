@@ -1,15 +1,27 @@
 # create-webscale
 
-Generates an independent customer project from a starter in this repo. No dependencies; runs on Bun.
+Generates an independent customer project from a starter in this repo. Runs on Bun; one dependency, `@clack/prompts` (keyboard menus for the interactive mode).
 
 ## Usage
 
 From the repo root:
 
 ```bash
-bun run new                          # interactive; enter a path outside the repo, e.g. ../acme-store
-bun run new -- ../acme-store --type ecommerce --name "Acme Store" --yes
+bun run new                          # interactive menu
+bun run new -- ../acme-store --type ecommerce --name "Acme Store" --yes   # no prompts
 ```
+
+Interactive mode (a terminal, no `--yes`):
+
+1. **Website type**: arrow keys + Enter. Marketing Website · E-commerce · Web Application.
+2. **Customer / Project Name**, e.g. `ABC Digital Agency`.
+3. **Project Folder Name**: defaults to the name in kebab-case (`abc-digital-agency`).
+4. **Destination Directory**: defaults to `../` (relative to where you run it; from the repo root that's next to the repo).
+5. **Summary + "Do you want to generate this project?"**: No (or Ctrl+C at any step) exits without creating files.
+
+Each answer is checked when you press Enter (folder format, destination outside this repo, target folder must not exist or must be empty). Options given on the command line skip their question, e.g. `bun run new -- --type ecommerce` asks only the rest. Dependencies are installed and a git repo is initialized unless `--no-install` / `--no-git` is passed.
+
+Without a terminal (CI, scripts) or with `--yes`, nothing is asked: the directory and `--type` are required.
 
 Or from any directory:
 
@@ -40,8 +52,8 @@ If `bun install` or the git setup fails, the project files are still generated a
 
 ## Adding a starter
 
-Create `starters/<id>/` with `CLAUDE.md`, `README.md`, `.env.example` and `webscale.starter.json` (`label`, `summary`, `displayName.{file,placeholder}`, `nextSteps`), then add the id to `STARTER_IDS` and its aliases in `src/transform.ts`.
+Create `starters/<id>/` with `CLAUDE.md`, `README.md`, `.env.example` and `webscale.starter.json` (`label`, `summary`, `displayName.{file,placeholder}`, `nextSteps`), then add the id to `STARTER_IDS` and its aliases in `src/transform.ts`, and add it with its menu label to `WIZARD_TYPES` in `src/wizard.ts` (otherwise it won't appear in the interactive menu).
 
 ## Code
 
-`src/transform.ts` (pure transforms, unit-tested) · `src/generate.ts` (file system; integration test generates every starter into a temp dir) · `src/index.ts` (CLI).
+`src/transform.ts` (pure transforms, unit-tested) · `src/generate.ts` (file system; integration test generates every starter into a temp dir) · `src/wizard.ts` (interactive questions and their validation only; tested with simulated keystrokes) · `src/index.ts` (CLI: arguments, then `generate()`, install, git).
