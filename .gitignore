@@ -1,0 +1,24 @@
+node_modules/
+dist/
+coverage/
+.next/
+.astro/
+.vercel/
+.turbo/
+*.tsbuildinfo
+next-env.d.ts
+
+# Prisma generated client
+**/src/generated/
+
+# Env files (only .env.example is committed)
+.env
+.env.*
+!.env.example
+
+# OS / editor
+.DS_Store
+Thumbs.db
+.vscode/*
+!.vscode/extensions.json
+.claude/settings.local.json

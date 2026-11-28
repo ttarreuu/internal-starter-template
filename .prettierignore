@@ -1,0 +1,11 @@
+node_modules
+dist
+coverage
+.next
+.astro
+bun.lock
+**/src/generated
+**/components/ui
+
+# Markdown is hand-formatted: aligned tables waste tokens in files Claude reads
+*.md

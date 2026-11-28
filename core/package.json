@@ -1,0 +1,48 @@
+{
+  "name": "@webscale/core",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Framework-agnostic foundation shared by all Webscale starters.",
+  "exports": {
+    ".": "./src/index.ts",
+    "./errors": "./src/errors/index.ts",
+    "./api": "./src/api/index.ts",
+    "./validation": "./src/validation/index.ts",
+    "./env": "./src/env/index.ts",
+    "./seo": "./src/seo/index.ts",
+    "./utils": "./src/utils/index.ts",
+    "./theme.css": "./theme.css",
+    "./tsconfig.base.json": "./configs/tsconfig.base.json",
+    "./eslint": "./configs/eslint.js",
+    "./prettier": "./configs/prettier.json"
+  },
+  "scripts": {
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run"
+  },
+  "dependencies": {
+    "zod": "^4.6.7"
+  },
+  "peerDependencies": {
+    "@eslint/js": ">=10",
+    "globals": ">=17",
+    "typescript-eslint": ">=8.70"
+  },
+  "peerDependenciesMeta": {
+    "@eslint/js": {
+      "optional": true
+    },
+    "globals": {
+      "optional": true
+    },
+    "typescript-eslint": {
+      "optional": true
+    }
+  },
+  "devDependencies": {
+    "@types/node": "^24.0.0",
+    "typescript": "~6.0.3",
+    "vitest": "^5.1.2"
+  }
+}
