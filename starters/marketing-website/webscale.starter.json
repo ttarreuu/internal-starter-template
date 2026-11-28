@@ -1,0 +1,6 @@
+{
+  "label": "Marketing Website",
+  "summary": "Company profile, landing page, portfolio (Astro + Tailwind)",
+  "displayName": { "file": "src/config/site.ts", "placeholder": "Nusantara Studio" },
+  "nextSteps": ["cp .env.example .env", "bun run dev"]
+}

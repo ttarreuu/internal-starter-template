@@ -13,6 +13,7 @@ export const ignores = {
     '**/.next/**',
     '**/.astro/**',
     '**/.tmp/**',
+    '**/vendor/**',
     '**/src/generated/**',
     '**/next-env.d.ts',
   ],

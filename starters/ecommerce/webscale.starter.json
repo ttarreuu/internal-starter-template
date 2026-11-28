@@ -1,0 +1,10 @@
+{
+  "label": "E-commerce",
+  "summary": "Online store with cart, checkout, payments, admin (Next.js + Prisma + Supabase Auth)",
+  "displayName": { "file": "src/lib/store.ts", "placeholder": "Toko Nusantara" },
+  "nextSteps": [
+    "cp .env.example .env   # fill in Supabase + database (see README)",
+    "bun run db:deploy && bun run db:seed",
+    "bun run dev"
+  ]
+}

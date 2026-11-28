@@ -29,7 +29,7 @@ Online store: catalog, cart, checkout, payments, order management. Next.js 16 ·
 - Guest order pages require `?token=`; respond 404 (not 403) for unauthorized lookups.
 - **Admin pages check permissions themselves** (`can(await requireUser(), '…')`). Layouts don't protect pages in the App Router.
 - Money = integer rupiah; display with `money()` from `src/features/catalog/components/price.tsx`.
-- Shared conventions (server actions, `actionError`, forms, data tables) are the same as the web-application starter.
+- Server actions, forms and tables follow `src/features/catalog/actions.ts`, `src/components/form.tsx` and `src/components/data-table.tsx`.
 
 ## Database
 

@@ -36,13 +36,17 @@ The generator copies the starter **and** the `core`/`modules` source it uses int
 
 ```text
 acme-store/
-├── vendor/webscale-core/      ← copy of core/
-├── vendor/webscale-modules/   ← copy of the modules this starter uses
-└── package.json               "@webscale/core": "file:./vendor/webscale-core"
+├── vendor/webscale-core/      ← copy of core/ (no tests)
+├── vendor/webscale-modules/   ← copy of only the modules this starter imports
+├── webscale.json              ← starter id + source commit (provenance)
+└── package.json               "workspaces": ["vendor/*"], "@webscale/core": "workspace:*"
 ```
 
 Imports stay identical (`@webscale/core/api`). The project has no link back to this repo, can be edited freely, and is deployed alone.
-Trade-off: improvements to core are **not** pulled into existing projects automatically. Port them by hand when worth it (diff `vendor/` against this repo).
+
+- **Why a workspace, not `file:` deps:** Bun copies `file:` packages into `node_modules`, so edits in `vendor/` wouldn't apply until a reinstall. Workspace packages are symlinked.
+- **Why modules depend on core via `workspace:*`:** it guarantees one copy of core. Two copies would make `instanceof AppError` fail for errors thrown inside modules (403s would become 500s).
+- **Trade-off:** improvements to core are **not** pulled into existing projects automatically. To port one: `git diff <webscale.json source>..main -- core/ modules/` in this repo, apply what's relevant to the project's `vendor/`.
 
 ## Per-starter stack
 

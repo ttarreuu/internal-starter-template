@@ -12,12 +12,15 @@ Customer-specific code never goes into this repo. If something built for a custo
 ## New customer project
 
 ```bash
-bun create webscale            # once create-webscale is published / linked
-# or, from this repo:
-bun generator/src/index.ts
+cd ~/projects                                   # outside this repo
+bun /path/to/webscale-internal/generator/src/index.ts
+# or, after `cd generator && bun link` once:
+create-webscale
 ```
 
-Then in the new project: `bun install`, copy `.env.example` → `.env`, follow its README.
+The CLI asks for type, directory and display name, installs dependencies and makes the first commit, then prints the next steps (env, database). Details: `generator/README.md`.
+
+Then create the customer's GitHub repo and push. Open the project in Claude Code: its `CLAUDE.md` and `.claude/skills/` are ready.
 
 ## Changing this repo
 

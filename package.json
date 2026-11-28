@@ -9,7 +9,8 @@
   "workspaces": [
     "core",
     "modules",
-    "starters/*"
+    "starters/*",
+    "generator"
   ],
   "scripts": {
     "lint": "bun run --filter \"*\" lint",
@@ -18,8 +19,9 @@
     "typecheck": "bun run --filter \"*\" typecheck",
     "test": "bun run --filter \"*\" test",
     "build": "bun run --filter \"./starters/*\" build",
-    "check": "bun run lint && bun run typecheck && bun run test",
-    "docs:check": "node scripts/check-docs.mjs"
+    "check": "bun run lint && bun run format:check && bun run typecheck && bun run test && bun run docs:check",
+    "docs:check": "node scripts/check-docs.mjs",
+    "new": "bun generator/src/index.ts"
   },
   "prettier": "@webscale/core/prettier",
   "devDependencies": {

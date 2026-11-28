@@ -75,7 +75,8 @@ function candidates(markdown) {
 
 function bases(file) {
   const starter = starters.find((s) => file.startsWith(s + sep));
-  return starter ? [starter, root] : [root, ...starters];
+  // The doc's own folder too: package READMEs use package-relative paths.
+  return [dirname(file), ...(starter ? [starter, root] : [root, ...starters])];
 }
 
 function exists(base, path) {

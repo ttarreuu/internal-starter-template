@@ -44,6 +44,7 @@ Starter skills are written relative to the starter root (they become the generat
 bun install
 bun run check        # lint + typecheck + test (all workspaces) + docs path check
 bun run format       # prettier (Markdown excluded on purpose)
+bun run new -- ../<dir>   # generate a customer project (never inside this repo)
 ```
 
 ## Docs index (read on demand)

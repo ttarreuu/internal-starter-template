@@ -26,7 +26,7 @@ Skill `description` lines are always in context (for matching), so keep them to 
 
 ## Keeping instructions correct
 
-`bun run docs:check` (part of `bun run check`) fails when a CLAUDE.md, skill, doc or README mentions a file path that doesn't exist. Write full paths (`src/features/orders/service.ts`, not `features/orders/service.ts`) so the check and Claude can resolve them without searching.
+`bun run docs:check` (part of `bun run check`) fails when a CLAUDE.md, skill, doc or README mentions a file path that doesn't exist. Write full paths (`src/features/orders/service.ts`, not just "orders/service.ts") so the check and Claude can resolve them without searching.
 
 ## Writing docs Claude reads
 

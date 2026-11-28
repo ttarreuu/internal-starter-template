@@ -1,0 +1,10 @@
+{
+  "label": "Web Application",
+  "summary": "SaaS / CRM / internal system (Next.js + shadcn/ui + Prisma + Supabase Auth)",
+  "displayName": { "file": "src/lib/app.ts", "placeholder": "Webscale App" },
+  "nextSteps": [
+    "cp .env.example .env   # fill in Supabase + database (see README)",
+    "bun run db:deploy",
+    "bun run dev"
+  ]
+}
