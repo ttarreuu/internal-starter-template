@@ -34,6 +34,9 @@ Options
   -h, --help          Show this help
 `;
 
+const WINDOWS_PATH_HINT = `    If the error above is ENAMETOOLONG, the path is too long for Windows (260 characters).
+    Generate into a short path (e.g. C:\\projects\\<name>) or enable long paths; see generator/README.md.`;
+
 interface Args {
   dir?: string;
   type?: string;
@@ -158,10 +161,18 @@ async function main() {
     `  ✓ starter copied, foundation vendored (core${modules.length ? ` + ${modules.join(', ')}` : ''})`,
   );
 
+  // A failed step doesn't stop the rest (the files are already generated), but it makes
+  // the run exit non-zero so scripts and CI don't mistake it for success.
+  const failures: string[] = [];
+  let installed = !answers.install;
   if (answers.install) {
     console.info('  … bun install');
-    if (!run('bun', ['install'], answers.targetDir))
+    installed = run('bun', ['install'], answers.targetDir);
+    if (!installed) {
+      failures.push('bun install');
       console.warn('  ! bun install failed. Run it manually.');
+      if (process.platform === 'win32') console.warn(WINDOWS_PATH_HINT);
+    }
   }
   if (answers.git) {
     const ok =
@@ -177,14 +188,20 @@ async function main() {
         ? '  ✓ git repository initialized'
         : '  ! git setup incomplete (see the git error above; often missing `git config user.name/email`)',
     );
+    if (!ok) failures.push('git setup');
   }
 
-  console.info(`\nDone. Next steps:\n\n  cd ${answers.targetDir}`);
-  if (!answers.install) console.info('  bun install');
+  console.info(
+    failures.length
+      ? `\nProject generated, but ${failures.join(' and ')} failed (see above). Next steps:\n\n  cd ${answers.targetDir}`
+      : `\nDone. Next steps:\n\n  cd ${answers.targetDir}`,
+  );
+  if (!installed) console.info('  bun install');
   for (const step of m.nextSteps) console.info(`  ${step}`);
   console.info(
     '\nOpen the folder in Claude Code; CLAUDE.md and .claude/skills are already set up.\n',
   );
+  if (failures.length) process.exitCode = 1;
 }
 
 main().catch((error: unknown) => {

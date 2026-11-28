@@ -25,6 +25,10 @@ Options: `-t, --type marketing|webapp|ecommerce` · `-n, --name <display name>` 
 
 The target directory must not exist or must be empty, and must be **outside** this repo (the CLI refuses otherwise). Relative paths resolve from the current directory; `bun run new` runs from the repo root.
 
+If `bun install` or the git setup fails, the project files are still generated and the remaining steps still run, but the CLI exits with code 1 and keeps the failed step in the printed next steps.
+
+**Windows: keep the target path short.** Some dependencies nest deeply in `node_modules`, so a long target path (e.g. a deep folder under `%TEMP%` or `Documents`) can go over Windows' 260-character limit and `bun install` fails with `ENAMETOOLONG`. Generate into something like `C:\projects\<name>`, or enable long paths once per machine: set `HKLM\SYSTEM\CurrentControlSet\Control\FileSystem\LongPathsEnabled` to `1` (admin, then restart) and run `git config --global core.longpaths true`.
+
 ## What it does
 
 1. Copies `starters/<type>/` (without `node_modules`, build output, `.env`, generated Prisma client, `webscale.starter.json`).

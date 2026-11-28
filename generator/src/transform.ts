@@ -164,7 +164,8 @@ export function replaceDisplayName(source: string, placeholder: string, name: st
  * Rewrites monorepo paths in docs copied into a project:
  * `core/…` → `vendor/webscale-core/…`, `modules/…` → `vendor/webscale-modules/…`,
  * `starters/<this-starter>/…` → `…`. Paths of other starters become local when the file also
- * exists in this project (`existsInProject`); otherwise they're labelled as starter-repo paths.
+ * exists in this project (`existsInProject`); otherwise they keep their full path, labelled
+ * "in the Webscale starter repo".
  */
 export function rewriteDocPaths(
   markdown: string,
@@ -176,7 +177,9 @@ export function rewriteDocPaths(
     .replace(/`starters\/([a-z-]+)\/?([^`]*)`/g, (_whole, starter: string, rest: string) => {
       if (starter === starterId) return rest ? tick + rest + tick : 'this project';
       if (rest && existsInProject(rest)) return tick + rest + tick;
-      return `${tick}${rest || '/'}${tick} (in the Webscale starter repo, ${tick}starters/${starter}${tick})`;
+      // Keep the full repo path (a bare `src/…` would look local) and no parentheses
+      // (the path often already sits inside some).
+      return `${tick}starters/${starter}/${rest}${tick} in the Webscale starter repo`;
     })
     .replace(/`core\//g, '`vendor/webscale-core/')
     .replace(/`modules\//g, '`vendor/webscale-modules/');

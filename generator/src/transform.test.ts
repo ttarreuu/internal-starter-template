@@ -116,8 +116,16 @@ describe('text transforms', () => {
     const md =
       'See `core/configs/eslint.js`, `modules/payment/README.md`, `starters/ecommerce/src/lib/store.ts` and `starters/web-application/x.ts`.';
     expect(rewriteDocPaths(md, 'ecommerce')).toBe(
-      'See `vendor/webscale-core/configs/eslint.js`, `vendor/webscale-modules/payment/README.md`, `src/lib/store.ts` and `x.ts` (in the Webscale starter repo, `starters/web-application`).',
+      'See `vendor/webscale-core/configs/eslint.js`, `vendor/webscale-modules/payment/README.md`, `src/lib/store.ts` and `starters/web-application/x.ts` in the Webscale starter repo.',
     );
+    // Inside existing parentheses: no nesting.
+    expect(rewriteDocPaths('(e.g. `starters/web-application/a.test.ts`)', 'ecommerce')).toBe(
+      '(e.g. `starters/web-application/a.test.ts` in the Webscale starter repo)',
+    );
+    // Other-starter path that also exists here becomes local.
+    expect(
+      rewriteDocPaths('`starters/web-application/src/lib/auth.ts`', 'ecommerce', () => true),
+    ).toBe('`src/lib/auth.ts`');
   });
 
   it('makes other-starter paths local when the file exists in the project', () => {
