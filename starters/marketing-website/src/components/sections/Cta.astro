@@ -12,10 +12,17 @@ const { title, description, cta, secondaryCta } = Astro.props;
 ---
 
 <section class="px-4 py-16 sm:px-6 sm:py-24">
-  <div class="mx-auto max-w-5xl rounded-2xl bg-primary px-6 py-14 text-center text-primary-foreground sm:px-12">
+  <div
+    class="relative isolate mx-auto max-w-5xl overflow-hidden rounded-3xl bg-primary px-6 py-14 text-center text-primary-foreground shadow-xl sm:px-12 sm:py-20"
+    data-reveal
+  >
+    <div aria-hidden="true" class="pointer-events-none absolute inset-0 -z-10">
+      <div class="absolute -top-24 -right-24 size-72 rounded-full bg-primary-foreground/10 blur-2xl"></div>
+      <div class="absolute -bottom-32 -left-16 size-80 rounded-full bg-primary-foreground/10 blur-3xl"></div>
+    </div>
     <h2 class="text-3xl font-bold tracking-tight text-balance sm:text-4xl">{title}</h2>
     {description && <p class="mx-auto mt-4 max-w-2xl text-lg opacity-90">{description}</p>}
-    <div class="mt-8 flex flex-wrap justify-center gap-3">
+    <div class="mt-8 flex flex-col justify-center gap-3 sm:flex-row sm:flex-wrap">
       <Button href={cta.href} size="lg" variant="inverse">
         {cta.label}
       </Button>

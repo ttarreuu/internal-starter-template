@@ -5,7 +5,7 @@ description: Create a reusable Astro section component (e.g. team, logo cloud, s
 
 # New section component
 
-Existing sections (check first): `src/components/sections/` → Navbar, Footer, Hero, About, Services, Portfolio, Testimonials, Pricing, Faq, Cta, ContactForm. Primitives: `src/components/ui/Button.astro`, `Section.astro`.
+Existing sections (check first): `src/components/sections/` → Navbar, Footer, Hero, About, Services, Portfolio, Testimonials, Pricing, Faq, Cta, ContactForm. Primitives: `src/components/ui/Button.astro`, `Section.astro`, `Icon.astro`.
 
 ## Template
 
@@ -47,9 +47,10 @@ const { members, ...heading } = Astro.props;
 - All content via typed `Props`. No customer copy inside the component (UI defaults like button labels are fine as overridable props).
 - Wrap in `Section` for spacing/container/heading; pass `muted` for alternating backgrounds.
 - Tokens only (`bg-card`, `text-primary`, `border-border`); no hex colors. Responsive with `sm:`/`lg:` grids.
+- Follow the design rules in `CLAUDE.md`: cards `rounded-2xl` + hover state, `data-reveal` on list items (wrapper, not the hovered card), icons via `Icon.astro`.
 - Buttons via `Button.astro`. If you need a new style, add a variant there; don't pass conflicting classes.
 - Interactivity: a small `<script>` in the component (see `Navbar.astro`). No React/Vue.
 - If the data is customer-editable, add a content collection (`src/content.config.ts`) and a getter in `src/lib/content.ts`; the page passes `entries.map(e => e.data)`.
 - Add the new section name to the list in this starter's `CLAUDE.md`.
 
-Verify: `bun run build`.
+Verify: `bun run build`, then the `design-review` skill for the page that uses it.

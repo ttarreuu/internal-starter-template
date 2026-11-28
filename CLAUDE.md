@@ -34,7 +34,7 @@ Bun workspaces · TypeScript 6 · Node ≥ 22.12.
 | `new-module` | `.claude/skills/` | new shared module in `modules/` |
 | `new-crud`, `new-page`, `new-api-endpoint`, `new-component` | `starters/web-application/.claude/skills/` | web app |
 | `new-page`, `new-admin-crud`, `new-api-endpoint`, `add-payment-provider` | `starters/ecommerce/.claude/skills/` | e-commerce |
-| `new-page`, `new-section` | `starters/marketing-website/.claude/skills/` | marketing site |
+| `new-page`, `new-section`, `design-review` | `starters/marketing-website/.claude/skills/` | marketing site |
 
 Starter skills are written relative to the starter root (they become the generated project's own skills). When working on a starter in this repo, read the matching `SKILL.md` for the task.
 

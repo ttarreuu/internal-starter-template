@@ -24,7 +24,8 @@ description: Add a page to the Astro marketing website (about, services detail, 
 3. Reuse sections from `src/components/sections/` before writing markup. If a new block is needed, use the `new-section` skill.
 4. Content that the customer will edit (lists, cards, FAQs) goes in `src/content/` with a schema in `src/content.config.ts` and a getter in `src/lib/content.ts`. Don't hardcode it in the page.
 5. Navigation: add to `navigation` in `src/config/site.ts` if it belongs in the menu.
-6. Sitemap is automatic. For pages that must not be indexed, pass `noindex` and add them to the `sitemap({ filter })` in `astro.config.mjs`.
+6. Check it on phone, tablet and desktop with the `design-review` skill.
+7. Sitemap is automatic. For pages that must not be indexed, pass `noindex` and add them to the `sitemap({ filter })` in `astro.config.mjs`.
 
 ## Rules
 

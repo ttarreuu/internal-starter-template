@@ -25,19 +25,19 @@ const {
 } = Astro.props;
 
 const variants: Record<Variant, string> = {
-  primary: 'bg-primary text-primary-foreground hover:bg-primary/90',
+  primary: 'bg-primary text-primary-foreground shadow-sm hover:bg-primary/90 hover:shadow-md',
   secondary: 'border border-border bg-background hover:bg-accent hover:text-accent-foreground',
   ghost: 'hover:bg-accent hover:text-accent-foreground',
-  inverse: 'bg-background text-foreground hover:bg-background/90',
+  inverse: 'bg-background text-foreground shadow-sm hover:bg-background/90',
   'inverse-ghost': 'text-primary-foreground hover:bg-primary-foreground/10',
 };
 const sizes: Record<Size, string> = {
   sm: 'h-9 px-3 text-sm',
-  md: 'h-10 px-5 text-sm',
-  lg: 'h-12 px-6 text-base',
+  md: 'h-11 px-5 text-sm',
+  lg: 'h-12 px-7 text-base',
 };
 const classes = [
-  'inline-flex items-center justify-center gap-2 rounded-md font-medium transition-colors',
+  'inline-flex items-center justify-center gap-2 rounded-md font-medium transition-all active:translate-y-px',
   'focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring disabled:pointer-events-none disabled:opacity-50',
   variants[variant],
   sizes[size],

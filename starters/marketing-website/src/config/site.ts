@@ -13,6 +13,9 @@ export const site: SiteConfig = {
   // defaultOgImage: '/og.png',
 };
 
+/** Logo in public/ (e.g. '/images/logo.svg'). null shows the site name as text. */
+export const logo: { src: string; alt?: string } | null = null;
+
 export const navigation = [
   { label: 'Tentang', href: '/#about' },
   { label: 'Layanan', href: '/#services' },
@@ -29,6 +32,11 @@ export const contact = {
   /** Digits only, used for the WhatsApp link. */
   whatsapp: '6281234567890',
   address: 'Jl. Contoh No. 1, Jakarta Selatan',
+};
+
+/** Floating WhatsApp button on every page (uses contact.whatsapp). null hides it. */
+export const floatingWhatsApp: { message?: string } | null = {
+  message: 'Halo, saya ingin konsultasi.',
 };
 
 export const socials: { label: string; href: string }[] = [

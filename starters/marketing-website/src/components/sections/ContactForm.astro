@@ -30,14 +30,14 @@ const {
 } = Astro.props;
 
 const input =
-  'mt-1 block w-full rounded-md border border-input bg-background px-3 py-2 text-sm shadow-sm focus:border-ring focus:outline-2 focus:outline-ring/40 aria-[invalid=true]:border-destructive';
+  'mt-1.5 block w-full rounded-md border border-input bg-background px-3 py-2.5 text-base shadow-sm transition-colors sm:text-sm focus:border-ring focus:outline-2 focus:outline-ring/40 aria-[invalid=true]:border-destructive';
 ---
 
 <Section id="contact-form" {...heading}>
   <form
     method="post"
     action="/api/contact"
-    class="mx-auto grid max-w-2xl gap-5 rounded-xl border border-border bg-card p-6 sm:grid-cols-2 sm:p-8"
+    class="mx-auto grid max-w-2xl gap-5 rounded-2xl border border-border bg-card p-6 shadow-sm sm:grid-cols-2 sm:p-10"
     data-contact-form
     data-success={successMessage}
     data-error={errorMessage}
@@ -113,7 +113,7 @@ const input =
     </div>
 
     <div class="sm:col-span-2">
-      <Button type="submit" class="w-full sm:w-auto">
+      <Button type="submit" size="lg" class="w-full sm:w-auto">
         {submitLabel}
       </Button>
       <p class="mt-4 text-sm" role="status" aria-live="polite" data-form-status></p>

@@ -40,6 +40,7 @@ Then create the customer's GitHub repo and push. Open the project in Claude Code
 | API endpoint | `new-api-endpoint` (web app, e-commerce) | `src/app/api/projects/route.ts` |
 | Payment gateway | `add-payment-provider` (e-commerce) | `modules/payment/README.md` |
 | Shared module | `new-module` (this repo only) | `modules/payment/` |
+| Visual / responsive check | `design-review` (marketing) | screenshots at 375/768/1280 |
 | Code review | `review` | the diff |
 | Tests / verification | `run-tests` | package scripts |
 | Deployment prep | `deploy-prep` | `docs/deployment.md` |

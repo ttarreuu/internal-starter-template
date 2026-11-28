@@ -1,36 +1,74 @@
 ---
 import Button from '@/components/ui/Button.astro';
+import Icon from '@/components/ui/Icon.astro';
 
 export interface Props {
   eyebrow?: string;
   title: string;
+  /** Optional words appended to the title in the brand color, e.g. "siap dipakai". */
+  highlight?: string;
   subtitle: string;
   primaryCta: { label: string; href: string };
   secondaryCta?: { label: string; href: string };
+  /** Short reassurance points under the buttons (only real ones). */
+  highlights?: string[];
   image?: { src: string; alt: string };
 }
 
-const { eyebrow, title, subtitle, primaryCta, secondaryCta, image } = Astro.props;
+const {
+  eyebrow,
+  title,
+  highlight,
+  subtitle,
+  primaryCta,
+  secondaryCta,
+  highlights = [],
+  image,
+} = Astro.props;
 ---
 
-<section class="relative overflow-hidden">
+<section class="relative isolate overflow-hidden">
+  <!-- Decorative background: brand-tinted glow + faded dot grid. -->
+  <div aria-hidden="true" class="pointer-events-none absolute inset-0 -z-10">
+    <div class="absolute -top-48 left-1/2 size-[40rem] -translate-x-1/2 rounded-full bg-primary/15 blur-3xl lg:left-[65%]"></div>
+    <div class="absolute inset-0 bg-[radial-gradient(var(--color-border)_1px,transparent_1px)] [background-size:24px_24px] [mask-image:linear-gradient(to_bottom,black,transparent_75%)]"></div>
+  </div>
+
   <div
     class:list={[
-      'mx-auto grid max-w-6xl items-center gap-12 px-4 py-20 sm:px-6 sm:py-28',
+      'mx-auto grid max-w-6xl items-center gap-12 px-4 pt-16 pb-20 sm:px-6 sm:pt-24 sm:pb-28 lg:gap-16',
       image && 'lg:grid-cols-2',
     ]}
   >
     <div class:list={[!image && 'mx-auto max-w-3xl text-center']}>
       {eyebrow && (
-        <p class="mb-4 text-sm font-semibold uppercase tracking-wide text-primary">{eyebrow}</p>
+        <p class="mb-5 inline-flex items-center gap-2 rounded-full border border-primary/20 bg-primary/10 px-3 py-1 text-xs font-semibold tracking-wide text-primary uppercase">
+          <span class="size-1.5 rounded-full bg-primary" aria-hidden="true"></span>
+          {eyebrow}
+        </p>
       )}
       <h1 class="text-4xl font-bold tracking-tight text-balance sm:text-5xl lg:text-6xl">
         {title}
+        {highlight && ' '}
+        {highlight && <span class="text-primary">{highlight}</span>}
       </h1>
-      <p class="mt-6 text-lg text-muted-foreground text-pretty">{subtitle}</p>
-      <div class:list={['mt-8 flex flex-wrap gap-3', !image && 'justify-center']}>
+      <p
+        class:list={[
+          'mt-6 max-w-xl text-lg text-muted-foreground text-pretty',
+          !image && 'mx-auto',
+        ]}
+      >
+        {subtitle}
+      </p>
+      <div
+        class:list={[
+          'mt-8 flex flex-col gap-3 sm:flex-row sm:flex-wrap',
+          !image && 'sm:justify-center',
+        ]}
+      >
         <Button href={primaryCta.href} size="lg">
           {primaryCta.label}
+          <Icon name="arrow-right" class="size-4" />
         </Button>
         {secondaryCta && (
           <Button href={secondaryCta.href} size="lg" variant="secondary">
@@ -38,14 +76,38 @@ const { eyebrow, title, subtitle, primaryCta, secondaryCta, image } = Astro.prop
           </Button>
         )}
       </div>
+      {highlights.length > 0 && (
+        <ul
+          class:list={[
+            'mt-8 flex flex-wrap gap-x-6 gap-y-2 text-sm text-muted-foreground',
+            !image && 'justify-center',
+          ]}
+        >
+          {highlights.map((h) => (
+            <li class="flex items-center gap-2">
+              <Icon name="check" class="size-4 text-primary" />
+              {h}
+            </li>
+          ))}
+        </ul>
+      )}
     </div>
+
     {image && (
-      <img
-        src={image.src}
-        alt={image.alt}
-        class="aspect-[4/3] w-full rounded-xl border border-border object-cover"
-        fetchpriority="high"
-      />
+      <div class="relative">
+        <div
+          aria-hidden="true"
+          class="absolute -inset-3 -z-10 rounded-[calc(var(--radius)+12px)] bg-linear-to-tr from-primary/25 via-primary/5 to-transparent sm:-inset-4"
+        ></div>
+        <img
+          src={image.src}
+          alt={image.alt}
+          width="1200"
+          height="900"
+          class="aspect-[4/3] w-full rounded-xl border border-border object-cover shadow-xl"
+          fetchpriority="high"
+        />
+      </div>
     )}
   </div>
 </section>

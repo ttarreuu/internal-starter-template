@@ -25,12 +25,17 @@ const {
 <section id={id} class:list={['scroll-mt-20 py-16 sm:py-24', muted && 'bg-muted/50', className]}>
   <div class="mx-auto max-w-6xl px-4 sm:px-6">
     {(eyebrow || title || description) && (
-      <header class:list={['mb-12 max-w-2xl', align === 'center' && 'mx-auto text-center']}>
+      <header
+        class:list={['mb-12 max-w-2xl sm:mb-16', align === 'center' && 'mx-auto text-center']}
+        data-reveal
+      >
         {eyebrow && (
           <p class="mb-2 text-sm font-semibold uppercase tracking-wide text-primary">{eyebrow}</p>
         )}
-        {title && <h2 class="text-3xl font-bold tracking-tight sm:text-4xl">{title}</h2>}
-        {description && <p class="mt-4 text-lg text-muted-foreground">{description}</p>}
+        {title && (
+          <h2 class="text-3xl font-bold tracking-tight text-balance sm:text-4xl">{title}</h2>
+        )}
+        {description && <p class="mt-4 text-lg text-muted-foreground text-pretty">{description}</p>}
       </header>
     )}
     <slot />

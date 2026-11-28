@@ -1,4 +1,5 @@
 ---
+import Icon from '@/components/ui/Icon.astro';
 import Section from '@/components/ui/Section.astro';
 
 export interface Testimonial {
@@ -22,11 +23,12 @@ const byline = (t: Testimonial) => [t.role, t.company].filter(Boolean).join(', '
 
 <Section id="testimonials" muted {...heading}>
   <ul class="grid gap-6 md:grid-cols-3">
-    {items.map((t) => (
-      <li>
-        <figure class="flex h-full flex-col rounded-xl border border-border bg-card p-6">
-          <blockquote class="flex-1 text-pretty">“{t.quote}”</blockquote>
-          <figcaption class="mt-6 flex items-center gap-3">
+    {items.map((t, i) => (
+      <li data-reveal style={`--reveal-delay: ${i * 100}ms`}>
+        <figure class="flex h-full flex-col rounded-2xl border border-border bg-card p-6 shadow-sm sm:p-8">
+          <Icon name="quote" class="mb-4 size-8 text-primary/30" />
+          <blockquote class="flex-1 leading-relaxed text-pretty">{t.quote}</blockquote>
+          <figcaption class="mt-6 flex items-center gap-3 border-t border-border pt-6">
             {t.avatar ? (
               <img src={t.avatar} alt="" loading="lazy" class="size-10 rounded-full object-cover" />
             ) : (

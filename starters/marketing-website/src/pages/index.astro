@@ -26,10 +26,12 @@ const faqItems = faqs.map((f) => f.data);
 <BaseLayout jsonLd={[faqJsonLd(faqItems)]}>
   <Hero
     eyebrow="Studio Desain Interior"
-    title="Ruang yang indah, nyaman, dan siap dipakai"
+    title="Ruang yang indah, nyaman, dan"
+    highlight="siap dipakai"
     subtitle="Kami membantu rumah, kantor, dan ruang usaha di Jakarta tampil lebih baik dengan proses yang jelas dan anggaran terkontrol."
     primaryCta={primaryCta}
     secondaryCta={{ label: 'Lihat Portofolio', href: '/portfolio' }}
+    highlights={['Konsultasi awal gratis', 'Anggaran transparan', 'Garansi pekerjaan']}
     image={{ src: '/images/placeholder.svg', alt: 'Contoh hasil desain interior' }}
   />
 
