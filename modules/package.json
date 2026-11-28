@@ -9,7 +9,9 @@
     "./auth/supabase": "./auth/supabase.ts",
     "./rbac": "./rbac/index.ts",
     "./audit-log": "./audit-log/index.ts",
-    "./notification": "./notification/index.ts"
+    "./notification": "./notification/index.ts",
+    "./payment": "./payment/index.ts",
+    "./inventory": "./inventory/index.ts"
   },
   "scripts": {
     "lint": "eslint .",

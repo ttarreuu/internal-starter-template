@@ -35,7 +35,7 @@ bun run check
 | 1 | Repo structure, tooling, core, root docs | done |
 | 2 | Marketing website starter | done |
 | 3 | Web application starter | done |
-| 4 | E-commerce starter | pending |
+| 4 | E-commerce starter | done |
 | 5 | Claude Code skills and CLAUDE.md hierarchy | pending |
 | 6 | Project generator | pending |
 

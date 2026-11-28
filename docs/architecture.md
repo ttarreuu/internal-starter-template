@@ -25,6 +25,11 @@ starters/*  ──depends on──►  modules/  ──depends on──►  core
 
 Astro (marketing) and Next.js/React (e-commerce, web app) can't share components without adding a React runtime to static sites. They share **design tokens** instead (`core/theme.css`, shadcn-compatible variables), so all starters look consistent and are re-branded the same way: override `:root` variables.
 
+## Code shared between the two Next.js starters
+
+web-application and ecommerce have identical copies of the Next.js glue: `src/components/ui` (shadcn), `src/components/{form,data-table,pagination,url-filters,page-header,forbidden}.tsx`, `src/lib/{db,supabase,action,audit}.ts`, the proxy pattern and the auth pages. This is deliberate: each customer project gets exactly one starter, React/Next code can't live in `core`, and a shared "next-foundation" package would couple every customer project to it.
+Rule: fix a bug in one copy → apply the same fix to the other in the same PR. Framework-free logic belongs in `core`/`modules` instead.
+
 ## Customer project independence (vendoring)
 
 The generator copies the starter **and** the `core`/`modules` source it uses into the new project:

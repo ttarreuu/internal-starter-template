@@ -8,8 +8,10 @@ Contract and rules: `docs/module-guide.md`. Read a module's README only when wor
 | rbac | `@webscale/modules/rbac` | implemented | web-application, ecommerce |
 | audit-log | `@webscale/modules/audit-log` | implemented | web-application, ecommerce |
 | notification | `@webscale/modules/notification` | implemented (in-app, email interface, console) | web-application |
+| payment | `@webscale/modules/payment` | interface + manual bank transfer; gateway guide in README | ecommerce |
+| inventory | `@webscale/modules/inventory` | stock checks + external-system interface | ecommerce |
 
-Planned only when a project needs them (don't pre-build): file-upload (Supabase Storage), booking, reporting helpers. Payment and inventory interfaces arrive with the e-commerce starter.
+Built only when a project needs them (don't pre-build): file-upload (Supabase Storage), booking, shipping rates (RajaOngkir/Biteship).
 
 ```bash
 bun run test        # in modules/

@@ -40,6 +40,10 @@ Internal business apps: SaaS, CRM, inventory, booking, HR. Next.js 16 App Router
 - `User.id` = Supabase `auth.users.id`. Profiles are created on first sign-in (`src/lib/auth.ts`); `INITIAL_ADMIN_EMAIL` becomes ADMIN.
 - Generated client: `src/generated/prisma` (gitignored; `bun install` runs `prisma generate`). Don't read it.
 
+## Env gotcha
+
+`NEXT_PUBLIC_*` values are inlined at **build** time. Set them in the build environment, not only at runtime.
+
 ## Commands
 
 ```bash
