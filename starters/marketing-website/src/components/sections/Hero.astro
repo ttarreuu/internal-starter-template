@@ -1,0 +1,51 @@
+---
+import Button from '@/components/ui/Button.astro';
+
+export interface Props {
+  eyebrow?: string;
+  title: string;
+  subtitle: string;
+  primaryCta: { label: string; href: string };
+  secondaryCta?: { label: string; href: string };
+  image?: { src: string; alt: string };
+}
+
+const { eyebrow, title, subtitle, primaryCta, secondaryCta, image } = Astro.props;
+---
+
+<section class="relative overflow-hidden">
+  <div
+    class:list={[
+      'mx-auto grid max-w-6xl items-center gap-12 px-4 py-20 sm:px-6 sm:py-28',
+      image && 'lg:grid-cols-2',
+    ]}
+  >
+    <div class:list={[!image && 'mx-auto max-w-3xl text-center']}>
+      {eyebrow && (
+        <p class="mb-4 text-sm font-semibold uppercase tracking-wide text-primary">{eyebrow}</p>
+      )}
+      <h1 class="text-4xl font-bold tracking-tight text-balance sm:text-5xl lg:text-6xl">
+        {title}
+      </h1>
+      <p class="mt-6 text-lg text-muted-foreground text-pretty">{subtitle}</p>
+      <div class:list={['mt-8 flex flex-wrap gap-3', !image && 'justify-center']}>
+        <Button href={primaryCta.href} size="lg">
+          {primaryCta.label}
+        </Button>
+        {secondaryCta && (
+          <Button href={secondaryCta.href} size="lg" variant="secondary">
+            {secondaryCta.label}
+          </Button>
+        )}
+      </div>
+    </div>
+    {image && (
+      <img
+        src={image.src}
+        alt={image.alt}
+        class="aspect-[4/3] w-full rounded-xl border border-border object-cover"
+        fetchpriority="high"
+      />
+    )}
+  </div>
+</section>

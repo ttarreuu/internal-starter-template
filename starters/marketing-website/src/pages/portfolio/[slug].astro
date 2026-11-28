@@ -1,0 +1,54 @@
+---
+import type { GetStaticPaths } from 'astro';
+import { render } from 'astro:content';
+import Cta from '@/components/sections/Cta.astro';
+import { primaryCta, site } from '@/config/site';
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import { getProjects } from '@/lib/content';
+import { breadcrumbJsonLd } from '@webscale/core/seo';
+import { formatDate } from '@webscale/core/utils';
+
+export const getStaticPaths = (async () => {
+  const projects = await getProjects();
+  return projects.map((project) => ({ params: { slug: project.id }, props: { project } }));
+}) satisfies GetStaticPaths;
+
+const { project } = Astro.props;
+const { Content } = await render(project);
+const path = `/portfolio/${project.id}`;
+---
+
+<BaseLayout
+  title={project.data.title}
+  description={project.data.summary}
+  image={project.data.cover}
+  type="article"
+  jsonLd={[
+    breadcrumbJsonLd(site, [
+      { name: 'Beranda', path: '/' },
+      { name: 'Portofolio', path: '/portfolio' },
+      { name: project.data.title, path },
+    ]),
+  ]}
+>
+  <article class="mx-auto max-w-3xl px-4 py-16 sm:px-6">
+    <nav class="mb-6 text-sm text-muted-foreground" aria-label="Breadcrumb">
+      <a href="/portfolio" class="hover:text-foreground">
+        ← Portofolio
+      </a>
+    </nav>
+    <h1 class="text-4xl font-bold tracking-tight">{project.data.title}</h1>
+    <p class="mt-4 text-lg text-muted-foreground">{project.data.summary}</p>
+    <p class="mt-2 text-sm text-muted-foreground">
+      {project.data.client && <span>{project.data.client} · </span>}
+      <time datetime={project.data.date.toISOString()}>
+        {formatDate(project.data.date, site.locale)}
+      </time>
+    </p>
+    <img src={project.data.cover} alt="" class="mt-8 aspect-[3/2] w-full rounded-xl object-cover" />
+    <div class="mt-10 space-y-4 [&_h2]:mt-8 [&_h2]:text-2xl [&_h2]:font-semibold [&_p]:text-muted-foreground">
+      <Content />
+    </div>
+  </article>
+  <Cta title="Punya proyek serupa?" cta={primaryCta} />
+</BaseLayout>

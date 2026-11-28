@@ -1,0 +1,12 @@
+@import 'tailwindcss';
+@import '@webscale/core/theme.css';
+
+/*
+ * Customer branding: override design tokens here (see @webscale/core/theme.css for the full list).
+ * Example:
+ *   :root { --primary: oklch(0.55 0.15 150); --radius: 0.25rem; --font-sans-family: 'Inter', sans-serif; }
+ */
+
+html {
+  scroll-behavior: smooth;
+}

@@ -1,0 +1,49 @@
+---
+import Section from '@/components/ui/Section.astro';
+
+export interface Testimonial {
+  quote: string;
+  name: string;
+  role?: string;
+  company?: string;
+  avatar?: string;
+}
+
+export interface Props {
+  eyebrow?: string;
+  title: string;
+  description?: string;
+  items: Testimonial[];
+}
+
+const { items, ...heading } = Astro.props;
+const byline = (t: Testimonial) => [t.role, t.company].filter(Boolean).join(', ');
+---
+
+<Section id="testimonials" muted {...heading}>
+  <ul class="grid gap-6 md:grid-cols-3">
+    {items.map((t) => (
+      <li>
+        <figure class="flex h-full flex-col rounded-xl border border-border bg-card p-6">
+          <blockquote class="flex-1 text-pretty">“{t.quote}”</blockquote>
+          <figcaption class="mt-6 flex items-center gap-3">
+            {t.avatar ? (
+              <img src={t.avatar} alt="" loading="lazy" class="size-10 rounded-full object-cover" />
+            ) : (
+              <span
+                class="flex size-10 items-center justify-center rounded-full bg-primary/10 font-semibold text-primary"
+                aria-hidden="true"
+              >
+                {t.name.charAt(0)}
+              </span>
+            )}
+            <span>
+              <span class="block text-sm font-semibold">{t.name}</span>
+              {byline(t) && <span class="block text-xs text-muted-foreground">{byline(t)}</span>}
+            </span>
+          </figcaption>
+        </figure>
+      </li>
+    ))}
+  </ul>
+</Section>

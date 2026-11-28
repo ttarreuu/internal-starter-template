@@ -1,0 +1,67 @@
+---
+import Button from '@/components/ui/Button.astro';
+import Section from '@/components/ui/Section.astro';
+import { formatMoney } from '@webscale/core/utils';
+
+export interface PricingPlan {
+  name: string;
+  description?: string;
+  /** Integer minor units. Omit and set priceLabel for "contact us" plans. */
+  price?: number;
+  priceLabel?: string;
+  period?: string;
+  features: string[];
+  cta: { label: string; href: string };
+  highlighted?: boolean;
+}
+
+export interface Props {
+  eyebrow?: string;
+  title: string;
+  description?: string;
+  plans: PricingPlan[];
+  currency?: string;
+  locale?: string;
+}
+
+const { plans, currency = 'IDR', locale = 'id-ID', ...heading } = Astro.props;
+---
+
+<Section id="pricing" {...heading}>
+  <ul class="grid gap-6 lg:grid-cols-3">
+    {plans.map((plan) => (
+      <li
+        class:list={[
+          'flex flex-col rounded-xl border bg-card p-8',
+          plan.highlighted ? 'border-primary shadow-lg ring-1 ring-primary' : 'border-border',
+        ]}
+      >
+        <h3 class="text-lg font-semibold">{plan.name}</h3>
+        {plan.description && <p class="mt-1 text-sm text-muted-foreground">{plan.description}</p>}
+        <p class="mt-6">
+          <span class="text-3xl font-bold">
+            {plan.price !== undefined ? formatMoney(plan.price, currency, locale) : plan.priceLabel}
+          </span>
+          {plan.period && <span class="text-sm text-muted-foreground"> {plan.period}</span>}
+        </p>
+        <ul class="mt-6 flex-1 space-y-3 text-sm">
+          {plan.features.map((f) => (
+            <li class="flex gap-2">
+              <span class="text-primary" aria-hidden="true">
+                ✓
+              </span>
+              {f}
+            </li>
+          ))}
+        </ul>
+        <Button
+          href={plan.cta.href}
+          variant={plan.highlighted ? 'primary' : 'secondary'}
+          class="mt-8 w-full"
+        >
+          {plan.cta.label}
+        </Button>
+      </li>
+    ))}
+  </ul>
+</Section>

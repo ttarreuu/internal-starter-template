@@ -1,0 +1,176 @@
+---
+/**
+ * Posts to /api/contact (src/pages/api/contact.ts).
+ * Without JS: native form POST → redirect to /thank-you.
+ * With JS: fetch + inline field errors, no page reload.
+ * Fields must match contactSchema in src/lib/contact.ts.
+ */
+import Button from '@/components/ui/Button.astro';
+import Section from '@/components/ui/Section.astro';
+import { HONEYPOT_FIELD } from '@/lib/contact';
+
+export interface Props {
+  eyebrow?: string;
+  title?: string;
+  description?: string;
+  /** Options for the "service" select. Omit to hide the field. */
+  services?: { value: string; label: string }[];
+  submitLabel?: string;
+  successMessage?: string;
+  errorMessage?: string;
+  class?: string;
+}
+
+const {
+  services = [],
+  submitLabel = 'Kirim Pesan',
+  successMessage = 'Terima kasih! Pesan Anda sudah kami terima dan akan segera kami balas.',
+  errorMessage = 'Maaf, pesan gagal dikirim. Silakan coba lagi atau hubungi kami lewat WhatsApp.',
+  ...heading
+} = Astro.props;
+
+const input =
+  'mt-1 block w-full rounded-md border border-input bg-background px-3 py-2 text-sm shadow-sm focus:border-ring focus:outline-2 focus:outline-ring/40 aria-[invalid=true]:border-destructive';
+---
+
+<Section id="contact-form" {...heading}>
+  <form
+    method="post"
+    action="/api/contact"
+    class="mx-auto grid max-w-2xl gap-5 rounded-xl border border-border bg-card p-6 sm:grid-cols-2 sm:p-8"
+    data-contact-form
+    data-success={successMessage}
+    data-error={errorMessage}
+    novalidate
+  >
+    <div>
+      <label for="cf-name" class="text-sm font-medium">
+        Nama *
+      </label>
+      <input id="cf-name" name="name" required maxlength="100" autocomplete="name" class={input} />
+      <p class="mt-1 text-xs text-destructive" data-error-for="name"></p>
+    </div>
+    <div>
+      <label for="cf-email" class="text-sm font-medium">
+        Email *
+      </label>
+      <input id="cf-email" name="email" type="email" required autocomplete="email" class={input} />
+      <p class="mt-1 text-xs text-destructive" data-error-for="email"></p>
+    </div>
+    <div>
+      <label for="cf-phone" class="text-sm font-medium">
+        No. WhatsApp
+      </label>
+      <input
+        id="cf-phone"
+        name="phone"
+        type="tel"
+        autocomplete="tel"
+        placeholder="08xx"
+        class={input}
+      />
+      <p class="mt-1 text-xs text-destructive" data-error-for="phone"></p>
+    </div>
+    <div>
+      <label for="cf-company" class="text-sm font-medium">
+        Perusahaan
+      </label>
+      <input id="cf-company" name="company" autocomplete="organization" class={input} />
+    </div>
+    {services.length > 0 && (
+      <div class="sm:col-span-2">
+        <label for="cf-service" class="text-sm font-medium">
+          Layanan
+        </label>
+        <select id="cf-service" name="service" class={input}>
+          <option value="">Pilih layanan</option>
+          {services.map((s) => (
+            <option value={s.value}>{s.label}</option>
+          ))}
+        </select>
+      </div>
+    )}
+    <div class="sm:col-span-2">
+      <label for="cf-message" class="text-sm font-medium">
+        Pesan *
+      </label>
+      <textarea
+        id="cf-message"
+        name="message"
+        required
+        minlength="10"
+        maxlength="5000"
+        rows="5"
+        class={input}
+      ></textarea>
+      <p class="mt-1 text-xs text-destructive" data-error-for="message"></p>
+    </div>
+
+    <!-- Honeypot: hidden from people, filled by bots. -->
+    <div class="absolute -left-[9999px]" aria-hidden="true">
+      <label for="cf-hp">Website</label>
+      <input id="cf-hp" name={HONEYPOT_FIELD} tabindex="-1" autocomplete="off" />
+    </div>
+
+    <div class="sm:col-span-2">
+      <Button type="submit" class="w-full sm:w-auto">
+        {submitLabel}
+      </Button>
+      <p class="mt-4 text-sm" role="status" aria-live="polite" data-form-status></p>
+    </div>
+  </form>
+</Section>
+
+<script>
+  type ApiResult = { ok: true } | { ok: false; error: { details?: Record<string, string[]> } };
+
+  for (const form of document.querySelectorAll<HTMLFormElement>('[data-contact-form]')) {
+    const status = form.querySelector<HTMLElement>('[data-form-status]')!;
+    const button = form.querySelector<HTMLButtonElement>('button[type="submit"]')!;
+
+    // Preselect service from ?service=… (pricing CTAs link here)
+    const preset = new URLSearchParams(location.search).get('service');
+    const select = form.querySelector<HTMLSelectElement>('select[name="service"]');
+    if (preset && select) select.value = preset;
+    if (new URLSearchParams(location.search).has('error'))
+      status.textContent = form.dataset.error ?? '';
+
+    form.addEventListener('submit', async (event) => {
+      event.preventDefault();
+      form.querySelectorAll<HTMLElement>('[data-error-for]').forEach((el) => (el.textContent = ''));
+      form.querySelectorAll('[aria-invalid]').forEach((el) => el.removeAttribute('aria-invalid'));
+      button.disabled = true;
+      status.className = 'mt-4 text-sm';
+      status.textContent = '';
+
+      try {
+        const res = await fetch(form.action, {
+          method: 'POST',
+          body: new FormData(form),
+          headers: { accept: 'application/json' },
+        });
+        const result = (await res.json()) as ApiResult;
+        if (result.ok) {
+          form.reset();
+          status.className = 'mt-4 text-sm text-primary';
+          status.textContent = form.dataset.success ?? '';
+          return;
+        }
+        for (const [field, messages] of Object.entries(result.error.details ?? {})) {
+          const target = form.querySelector(`[data-error-for="${field}"]`);
+          if (target) target.textContent = messages[0] ?? '';
+          form.querySelector(`[name="${field}"]`)?.setAttribute('aria-invalid', 'true');
+        }
+        if (!result.error.details) {
+          status.className = 'mt-4 text-sm text-destructive';
+          status.textContent = form.dataset.error ?? '';
+        }
+      } catch {
+        status.className = 'mt-4 text-sm text-destructive';
+        status.textContent = form.dataset.error ?? '';
+      } finally {
+        button.disabled = false;
+      }
+    });
+  }
+</script>

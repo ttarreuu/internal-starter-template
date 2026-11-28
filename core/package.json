@@ -18,6 +18,7 @@
     "./prettier": "./configs/prettier.json"
   },
   "scripts": {
+    "lint": "eslint .",
     "typecheck": "tsc --noEmit",
     "test": "vitest run"
   },

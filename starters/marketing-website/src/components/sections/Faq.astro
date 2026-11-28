@@ -1,0 +1,32 @@
+---
+/** Accessible without JS (<details>). Pair with faqJsonLd() in the page's Seo jsonLd. */
+import Section from '@/components/ui/Section.astro';
+
+export interface Props {
+  eyebrow?: string;
+  title: string;
+  description?: string;
+  items: { question: string; answer: string }[];
+}
+
+const { items, ...heading } = Astro.props;
+---
+
+<Section id="faq" muted {...heading}>
+  <div class="mx-auto max-w-3xl divide-y divide-border rounded-xl border border-border bg-card">
+    {items.map((item) => (
+      <details class="group p-6">
+        <summary class="flex cursor-pointer list-none items-center justify-between gap-4 font-medium">
+          {item.question}
+          <span
+            class="text-muted-foreground transition-transform group-open:rotate-45"
+            aria-hidden="true"
+          >
+            +
+          </span>
+        </summary>
+        <p class="mt-4 text-muted-foreground">{item.answer}</p>
+      </details>
+    ))}
+  </div>
+</Section>

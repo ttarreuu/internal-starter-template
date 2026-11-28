@@ -7,14 +7,16 @@
     "node": ">=22.12"
   },
   "workspaces": [
-    "core"
+    "core",
+    "starters/*"
   ],
   "scripts": {
-    "lint": "eslint .",
+    "lint": "bun run --filter \"*\" lint",
     "format": "prettier --write .",
     "format:check": "prettier --check .",
-    "typecheck": "bun run --filter '*' typecheck",
-    "test": "bun run --filter '*' test",
+    "typecheck": "bun run --filter \"*\" typecheck",
+    "test": "bun run --filter \"*\" test",
+    "build": "bun run --filter \"./starters/*\" build",
     "check": "bun run lint && bun run typecheck && bun run test"
   },
   "prettier": "@webscale/core/prettier",
@@ -24,6 +26,7 @@
     "eslint": "^10.16.0",
     "globals": "^17.14.0",
     "prettier": "^3.10.1",
+    "prettier-plugin-astro": "^1.1.2",
     "typescript": "~6.0.3",
     "typescript-eslint": "^8.74.0"
   }

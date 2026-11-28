@@ -1,0 +1,29 @@
+---
+import Button from '@/components/ui/Button.astro';
+
+export interface Props {
+  title: string;
+  description?: string;
+  cta: { label: string; href: string };
+  secondaryCta?: { label: string; href: string };
+}
+
+const { title, description, cta, secondaryCta } = Astro.props;
+---
+
+<section class="px-4 py-16 sm:px-6 sm:py-24">
+  <div class="mx-auto max-w-5xl rounded-2xl bg-primary px-6 py-14 text-center text-primary-foreground sm:px-12">
+    <h2 class="text-3xl font-bold tracking-tight text-balance sm:text-4xl">{title}</h2>
+    {description && <p class="mx-auto mt-4 max-w-2xl text-lg opacity-90">{description}</p>}
+    <div class="mt-8 flex flex-wrap justify-center gap-3">
+      <Button href={cta.href} size="lg" variant="inverse">
+        {cta.label}
+      </Button>
+      {secondaryCta && (
+        <Button href={secondaryCta.href} size="lg" variant="inverse-ghost">
+          {secondaryCta.label}
+        </Button>
+      )}
+    </div>
+  </div>
+</section>

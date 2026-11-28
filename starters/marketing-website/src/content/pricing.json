@@ -1,0 +1,32 @@
+[
+  {
+    "id": "basic",
+    "name": "Basic",
+    "description": "Untuk satu ruangan.",
+    "price": 3500000,
+    "period": "/ ruangan",
+    "features": ["Konsep & moodboard", "Denah layout", "2x revisi"],
+    "cta": { "label": "Pilih Basic", "href": "/contact?service=basic" },
+    "order": 1
+  },
+  {
+    "id": "pro",
+    "name": "Pro",
+    "description": "Untuk rumah atau kantor kecil.",
+    "price": 12000000,
+    "period": "/ proyek",
+    "features": ["Semua fitur Basic", "Render 3D", "Gambar kerja", "Rencana anggaran biaya"],
+    "cta": { "label": "Pilih Pro", "href": "/contact?service=pro" },
+    "highlighted": true,
+    "order": 2
+  },
+  {
+    "id": "custom",
+    "name": "Custom",
+    "description": "Untuk ruang usaha dan proyek besar.",
+    "priceLabel": "Hubungi kami",
+    "features": ["Semua fitur Pro", "Pengawasan pelaksanaan", "Manajer proyek khusus"],
+    "cta": { "label": "Konsultasi", "href": "/contact?service=custom" },
+    "order": 3
+  }
+]

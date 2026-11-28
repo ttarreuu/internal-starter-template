@@ -33,7 +33,7 @@ bun run check
 | Phase | Scope | Status |
 |---|---|---|
 | 1 | Repo structure, tooling, core, root docs | done |
-| 2 | Marketing website starter | pending |
+| 2 | Marketing website starter | done |
 | 3 | Web application starter | pending |
 | 4 | E-commerce starter | pending |
 | 5 | Claude Code skills and CLAUDE.md hierarchy | pending |

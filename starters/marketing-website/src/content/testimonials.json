@@ -1,0 +1,22 @@
+[
+  {
+    "id": "andi",
+    "quote": "Prosesnya jelas dari awal, hasilnya melebihi ekspektasi. Kantor kami terasa jauh lebih lega.",
+    "name": "Andi Pratama",
+    "role": "Direktur",
+    "company": "PT Maju Bersama"
+  },
+  {
+    "id": "dewi",
+    "quote": "Tim yang responsif dan detail. Kafe kami jadi ramai berkat desain yang instagramable.",
+    "name": "Dewi Lestari",
+    "role": "Pemilik",
+    "company": "Kopi Senja"
+  },
+  {
+    "id": "rizky",
+    "quote": "Anggaran terkontrol dan selesai tepat waktu. Sangat direkomendasikan.",
+    "name": "Rizky Hidayat",
+    "role": "Pemilik Rumah"
+  }
+]

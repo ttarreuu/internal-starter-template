@@ -1,0 +1,26 @@
+[
+  {
+    "id": "duration",
+    "question": "Berapa lama proses desain?",
+    "answer": "Umumnya 2–4 minggu untuk desain, tergantung luas dan kompleksitas ruang.",
+    "order": 1
+  },
+  {
+    "id": "area",
+    "question": "Apakah melayani di luar Jakarta?",
+    "answer": "Ya, kami melayani Jabodetabek secara langsung dan kota lain dengan jadwal kunjungan.",
+    "order": 2
+  },
+  {
+    "id": "budget",
+    "question": "Apakah bisa menyesuaikan anggaran?",
+    "answer": "Bisa. Kami menyusun rekomendasi material dan furnitur sesuai anggaran yang Anda tentukan.",
+    "order": 3
+  },
+  {
+    "id": "consult",
+    "question": "Apakah konsultasi awal berbayar?",
+    "answer": "Konsultasi awal gratis, baik online maupun di lokasi untuk area Jakarta.",
+    "order": 4
+  }
+]

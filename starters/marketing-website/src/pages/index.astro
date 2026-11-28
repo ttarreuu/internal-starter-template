@@ -1,0 +1,86 @@
+---
+import About from '@/components/sections/About.astro';
+import ContactForm from '@/components/sections/ContactForm.astro';
+import Cta from '@/components/sections/Cta.astro';
+import Faq from '@/components/sections/Faq.astro';
+import Hero from '@/components/sections/Hero.astro';
+import Portfolio from '@/components/sections/Portfolio.astro';
+import Pricing from '@/components/sections/Pricing.astro';
+import Services from '@/components/sections/Services.astro';
+import Testimonials from '@/components/sections/Testimonials.astro';
+import { contact, primaryCta } from '@/config/site';
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import { getFaqs, getPricingPlans, getProjects, getServices, getTestimonials } from '@/lib/content';
+import { faqJsonLd } from '@webscale/core/seo';
+
+const [services, projects, testimonials, plans, faqs] = await Promise.all([
+  getServices(),
+  getProjects({ featuredOnly: true, limit: 4 }),
+  getTestimonials(),
+  getPricingPlans(),
+  getFaqs(),
+]);
+const faqItems = faqs.map((f) => f.data);
+---
+
+<BaseLayout jsonLd={[faqJsonLd(faqItems)]}>
+  <Hero
+    eyebrow="Studio Desain Interior"
+    title="Ruang yang indah, nyaman, dan siap dipakai"
+    subtitle="Kami membantu rumah, kantor, dan ruang usaha di Jakarta tampil lebih baik dengan proses yang jelas dan anggaran terkontrol."
+    primaryCta={primaryCta}
+    secondaryCta={{ label: 'Lihat Portofolio', href: '/portfolio' }}
+    image={{ src: '/images/placeholder.svg', alt: 'Contoh hasil desain interior' }}
+  />
+
+  <About
+    eyebrow="Tentang Kami"
+    title="Desain yang dimulai dari cara Anda menggunakan ruang"
+    paragraphs={[
+      'Sejak 2015 kami merancang lebih dari 200 ruang. Setiap proyek dimulai dengan memahami kebutuhan sehari-hari Anda.',
+      'Tim kami mendampingi dari konsep hingga serah terima, sehingga Anda tidak perlu mengurus banyak vendor.',
+    ]}
+    stats={[
+      { value: '200+', label: 'Proyek selesai' },
+      { value: '10', label: 'Tahun pengalaman' },
+      { value: '98%', label: 'Klien puas' },
+    ]}
+  />
+
+  <Services eyebrow="Layanan" title="Apa yang kami kerjakan" items={services.map((s) => s.data)} />
+
+  <Portfolio
+    eyebrow="Portofolio"
+    title="Proyek pilihan"
+    items={projects.map((p) => ({ ...p.data, href: `/portfolio/${p.id}` }))}
+    moreHref="/portfolio"
+  />
+
+  <Testimonials
+    eyebrow="Testimoni"
+    title="Kata klien kami"
+    items={testimonials.map((t) => t.data)}
+  />
+
+  <Pricing
+    eyebrow="Harga"
+    title="Paket yang transparan"
+    description="Harga sudah termasuk konsultasi dan revisi sesuai paket."
+    plans={plans.map((p) => p.data)}
+  />
+
+  <Faq eyebrow="FAQ" title="Pertanyaan yang sering diajukan" items={faqItems} />
+
+  <Cta
+    title="Siap mewujudkan ruang impian Anda?"
+    description="Konsultasi awal gratis. Ceritakan kebutuhan Anda, kami bantu rencanakan."
+    cta={primaryCta}
+    secondaryCta={{ label: 'Chat WhatsApp', href: `https://wa.me/${contact.whatsapp}` }}
+  />
+
+  <ContactForm
+    eyebrow="Kontak"
+    title="Ceritakan proyek Anda"
+    services={services.map((s) => ({ value: s.id, label: s.data.title }))}
+  />
+</BaseLayout>
