@@ -15,11 +15,11 @@
 | `manualTransferProvider({ accounts, formatAmount, expiresInHours? })` | real bank-transfer flow; staff confirm payment in admin |
 
 **How the e-commerce starter uses it** (`starters/ecommerce`):
-`src/lib/payments.ts` (registry) → `features/orders/service.ts` (`placeOrder` calls `createPayment`; `handlePaymentEvent` applies webhooks idempotently) → `app/api/payments/[provider]/webhook/route.ts`.
+`starters/ecommerce/src/lib/payments.ts` (registry) → `starters/ecommerce/src/features/orders/service.ts` (`placeOrder` calls `createPayment`; `handlePaymentEvent` applies webhooks idempotently) → `starters/ecommerce/src/app/api/payments/[provider]/webhook/route.ts`.
 
 ## Adding a gateway
 
-1. Create `src/lib/payments/<gateway>.ts` in the app implementing `PaymentProvider`. Read credentials from `env()` (add them to `src/env.ts` and `.env.example`).
+1. Create `src/lib/payment-providers/<gateway>.ts` in the app implementing `PaymentProvider`. Read credentials from `env()` (add them to `src/env.ts` and `.env.example`).
 2. `createPayment`: call the gateway, return `{ provider, reference, redirectUrl? | instructions?, expiresAt? }`. `reference` must be what the webhook later identifies the payment by.
 3. `parseWebhook`: **verify the signature first** (throw `AppError.unauthorized()` if invalid), then map the payload to `PaymentEvent`. `eventId` must be unique per notification (gateways retry).
 4. Register it in `src/lib/payments.ts`, and set the webhook URL in the gateway dashboard: `https://<domain>/api/payments/<name>/webhook`.

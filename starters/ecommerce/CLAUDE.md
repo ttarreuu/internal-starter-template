@@ -28,7 +28,7 @@ Online store: catalog, cart, checkout, payments, order management. Next.js 16 ·
 - Orders snapshot name/SKU/price in `OrderItem`. Display history from the snapshot, not the current product.
 - Guest order pages require `?token=`; respond 404 (not 403) for unauthorized lookups.
 - **Admin pages check permissions themselves** (`can(await requireUser(), '…')`). Layouts don't protect pages in the App Router.
-- Money = integer rupiah; display with `money()` from `features/catalog/components/price.tsx`.
+- Money = integer rupiah; display with `money()` from `src/features/catalog/components/price.tsx`.
 - Shared conventions (server actions, `actionError`, forms, data tables) are the same as the web-application starter.
 
 ## Database
@@ -38,7 +38,7 @@ Online store: catalog, cart, checkout, payments, order management. Next.js 16 ·
 
 ## Performance
 
-The storefront renders per request (`(shop)/layout.tsx` → `force-dynamic`) so stock and cart are always current. When traffic grows, cache catalog reads (e.g. `unstable_cache` around `features/catalog/queries.ts` with tag revalidation from `features/catalog/actions.ts`); keep cart, checkout and order pages dynamic.
+The storefront renders per request (`src/app/(shop)/layout.tsx` → `force-dynamic`) so stock and cart are always current. When traffic grows, cache catalog reads (e.g. `unstable_cache` around `src/features/catalog/queries.ts` with tag revalidation from `src/features/catalog/actions.ts`); keep cart, checkout and order pages dynamic.
 
 ## Env gotcha
 
@@ -50,3 +50,7 @@ The storefront renders per request (`(shop)/layout.tsx` → `force-dynamic`) so 
 bun run dev | typecheck | test | build
 bun run db:migrate | db:deploy | db:seed | db:studio
 ```
+
+## Skills
+
+Task workflows in `.claude/skills/`: `add-payment-provider`, `new-admin-crud`, `new-api-endpoint`, `new-page`, plus shared `review`, `run-tests`, `deploy-prep`. Use them instead of exploring the codebase for patterns.

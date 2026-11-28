@@ -27,15 +27,18 @@ Then in the new project: `bun install`, copy `.env.example` → `.env`, follow i
 4. Update the doc that owns the topic (see the index in the root `CLAUDE.md`). Don't duplicate it elsewhere.
 5. Conventional commit, PR, review (`/review` skill or a teammate).
 
-## Task → starting point
+## Task → skill
 
-| Task | Skill | First file to look at |
+| Task | Skill (starter) | Reference implementation |
 |---|---|---|
-| New page | `new-page` | starter `CLAUDE.md` → routing section |
-| Reusable component | `new-component` | starter `src/components/` |
-| CRUD feature | `new-crud` | web-application `src/features/projects/` (reference implementation) |
-| API endpoint | `new-api-endpoint` | `core/src/api/index.ts` |
-| Business module | `new-module` | `docs/module-guide.md` |
+| New page | `new-page` (all) | marketing `src/pages/portfolio/[slug].astro`, web app `src/app/(app)/dashboard/page.tsx` |
+| Reusable component | `new-component` (web app), `new-section` (marketing) | `src/components/data-table.tsx`, `src/components/sections/Pricing.astro` |
+| CRUD resource | `new-crud` (web app), `new-admin-crud` (e-commerce) | `src/features/projects/`, `src/features/catalog/admin.ts` |
+| API endpoint | `new-api-endpoint` (web app, e-commerce) | `src/app/api/projects/route.ts` |
+| Payment gateway | `add-payment-provider` (e-commerce) | `modules/payment/README.md` |
+| Shared module | `new-module` (this repo only) | `modules/payment/` |
 | Code review | `review` | the diff |
-| Tests | `run-tests` | package `package.json` scripts |
+| Tests / verification | `run-tests` | package scripts |
 | Deployment prep | `deploy-prep` | `docs/deployment.md` |
+
+Skills are invoked with `/<skill-name>` or picked up automatically when the request matches their description.

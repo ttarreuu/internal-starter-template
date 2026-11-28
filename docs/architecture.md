@@ -11,7 +11,7 @@ starters/*  ──depends on──►  modules/  ──depends on──►  core
 ```
 
 - `core` depends on nothing but `zod`. It must run in Node, Bun, edge runtimes and the browser.
-- `modules` may depend on `core` and on an external SDK **only inside an adapter file** (e.g. `auth/supabase.ts`). The module's interface and service stay SDK-free, so they can be unit-tested and the adapter can be replaced.
+- `modules` may depend on `core` and on an external SDK **only inside an adapter file** (e.g. `modules/auth/supabase.ts`). The module's interface and service stay SDK-free, so they can be unit-tested and the adapter can be replaced.
 - `starters` wire everything to a framework: routes, UI, Prisma schema, env.
 - Nothing depends on a starter.
 

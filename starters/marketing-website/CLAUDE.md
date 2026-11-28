@@ -33,9 +33,9 @@ Company profile, landing page, portfolio sites. Astro 7 · Tailwind 4 · static 
 
 - **New page**: `src/pages/<name>.astro` → `BaseLayout` + sections → add to `navigation` in `site.ts` if needed.
 - **New section**: `src/components/sections/<Name>.astro`, typed `Props`, wrap in `Section` for spacing.
-- **New content type**: schema in `content.config.ts` → data in `src/content/` → getter in `lib/content.ts`.
-- **CMS**: replace the `file()`/`glob()` loaders with a CMS loader, or reimplement `lib/content.ts`. Pages stay unchanged.
-- **Contact delivery other than webhook**: implement `ContactDelivery` in `lib/contact.ts`, return it from `resolveDelivery`.
+- **New content type**: schema in `content.config.ts` → data in `src/content/` → getter in `src/lib/content.ts`.
+- **CMS**: replace the `file()`/`glob()` loaders with a CMS loader, or reimplement `src/lib/content.ts`. Pages stay unchanged.
+- **Contact delivery other than webhook**: implement `ContactDelivery` in `src/lib/contact.ts`, return it from `resolveDelivery`.
 
 ## Commands
 
@@ -47,3 +47,7 @@ bun run test       # vitest (src/lib)
 ```
 
 `SITE_URL` is read at **build** time (static pages bake in canonical URLs). Set it in the build environment.
+
+## Skills
+
+Task workflows in `.claude/skills/`: `new-page`, `new-section`, plus shared `review`, `run-tests`, `deploy-prep`. Use them instead of exploring the codebase for patterns.

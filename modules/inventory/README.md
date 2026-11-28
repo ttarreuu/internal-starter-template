@@ -15,6 +15,6 @@
 
 **Local stock (default):** the e-commerce starter keeps `Product.stock` and decrements it atomically inside the order transaction (`updateMany … where stock >= qty`). `assertInStock` is the friendly pre-check; the atomic update is the guarantee.
 
-**External system:** implement `InventoryProvider` in the app, call `reserve` after `createOrder` and `release` on cancel (`features/orders/service.ts`), and sync `getAvailable` into `Product.stock` on a schedule if product pages should show it.
+**External system:** implement `InventoryProvider` in the app, call `reserve` after `createOrder` and `release` on cancel (`starters/ecommerce/src/features/orders/service.ts`), and sync `getAvailable` into `Product.stock` on a schedule if product pages should show it.
 
 **Testing:** `inventory.test.ts`.

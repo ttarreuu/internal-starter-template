@@ -36,7 +36,7 @@ bun run check
 | 2 | Marketing website starter | done |
 | 3 | Web application starter | done |
 | 4 | E-commerce starter | done |
-| 5 | Claude Code skills and CLAUDE.md hierarchy | pending |
+| 5 | Claude Code skills and CLAUDE.md hierarchy | done |
 | 6 | Project generator | pending |
 
 See `docs/architecture.md` for design decisions.

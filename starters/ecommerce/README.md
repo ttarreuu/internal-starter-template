@@ -46,4 +46,4 @@ Bank transfer works out of the box. To add Midtrans, Xendit or another gateway, 
 
 Any Node host or Vercel. Set every variable from `.env.example` **at build time and runtime** (`NEXT_PUBLIC_*` are inlined during the build), run `bun run db:deploy`, then `bun run build && bun run start`.
 
-Not included yet (add per project): product image upload (Supabase Storage), courier rate APIs, email receipts, unpaid-order expiry job (add an `expireUnpaid()` method to `features/orders/service.ts` that cancels `PENDING_PAYMENT` orders past `paymentData.expiresAt` through the existing `cancel` logic, and run it on a schedule).
+Not included yet (add per project): product image upload (Supabase Storage), courier rate APIs, email receipts, unpaid-order expiry job (add an `expireUnpaid()` method to `src/features/orders/service.ts` that cancels `PENDING_PAYMENT` orders past `paymentData.expiresAt` through the existing `cancel` logic, and run it on a schedule).

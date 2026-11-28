@@ -24,4 +24,4 @@ rbac.assertOwnOrAny(actor, project.ownerId, { own: 'project:update:own', any: 'p
 
 **Integration:** one matrix per app (`src/lib/rbac.ts`); check inside services, not only in UI.
 
-**Testing:** `rbac.test.ts`. App-level permission rules are tested through service tests (e.g. `features/projects/service.test.ts`).
+**Testing:** `rbac.test.ts`. App-level permission rules are tested through service tests (e.g. `starters/web-application/src/features/projects/service.test.ts`).

@@ -14,6 +14,20 @@ How this repo (and every generated project) keeps Claude Code sessions focused a
 
 Rule: each fact has **one** home. Other files link to it instead of repeating it.
 
+## Budgets (measured; keep them)
+
+| Context | Loaded every session | Limit |
+|---|---|---|
+| This repo | root `CLAUDE.md` (~0.8k tokens) + the starter's `CLAUDE.md` when working in it (~0.9k) | ≤ 60 lines each |
+| Generated project | project `CLAUDE.md` (~0.9k) + skill descriptions (~0.5k) | same |
+| A skill body | only when used | ≤ ~800 tokens; link reference files instead of pasting code |
+
+Skill `description` lines are always in context (for matching), so keep them to one sentence of *what* + one of *when*.
+
+## Keeping instructions correct
+
+`bun run docs:check` (part of `bun run check`) fails when a CLAUDE.md, skill, doc or README mentions a file path that doesn't exist. Write full paths (`src/features/orders/service.ts`, not `features/orders/service.ts`) so the check and Claude can resolve them without searching.
+
 ## Writing docs Claude reads
 
 - Tables and bullet lists, not prose.
@@ -25,7 +39,7 @@ Rule: each fact has **one** home. Other files link to it instead of repeating it
 ## Prompting habits for developers
 
 - Name the files or feature: "add a `status` filter to `src/features/projects/service.ts`" beats "add filtering".
-- Use the skills (`/new-crud invoices`) so Claude follows the reference pattern without exploring.
+- Use the skills (e.g. `/new-crud` then "for invoices") so Claude follows the reference pattern without exploring.
 - One task per session; `/clear` between unrelated tasks.
 - Ask for a plan first on large changes; approve it, then implement.
 - Don't let Claude read `node_modules`, lockfiles, `.next/`, `src/generated/` (Prisma client) or build output.

@@ -12,7 +12,7 @@ Bun workspaces · TypeScript 6 · Node ≥ 22.12.
 | `starters/<name>/` | Copyable starter apps, each with its own `CLAUDE.md` | working inside a starter |
 | `generator/` | `create-webscale` CLI that copies a starter into a customer project | changing project generation |
 | `docs/` | Long-form docs (index below) | only when the task needs it |
-| `.claude/skills/` | Task workflows (new page, CRUD, endpoint, module, review, deploy) | invoked per task |
+| `.claude/skills/` | Shared skills (copied into every generated project) + repo-only `new-module` | invoked per task |
 
 ## Rules (always apply)
 
@@ -26,12 +26,24 @@ Bun workspaces · TypeScript 6 · Node ≥ 22.12.
 8. Business logic lives in services/modules, not in UI components or route files.
 9. Starters are copied into customer projects: everything a starter needs must be inside it, `core/` or `modules/`.
 
+## Skills
+
+| Skill | Where | Use for |
+|---|---|---|
+| `review`, `run-tests`, `deploy-prep` | `.claude/skills/` | any package / generated project |
+| `new-module` | `.claude/skills/` | new shared module in `modules/` |
+| `new-crud`, `new-page`, `new-api-endpoint`, `new-component` | `starters/web-application/.claude/skills/` | web app |
+| `new-page`, `new-admin-crud`, `new-api-endpoint`, `add-payment-provider` | `starters/ecommerce/.claude/skills/` | e-commerce |
+| `new-page`, `new-section` | `starters/marketing-website/.claude/skills/` | marketing site |
+
+Starter skills are written relative to the starter root (they become the generated project's own skills). When working on a starter in this repo, read the matching `SKILL.md` for the task.
+
 ## Commands (repo root)
 
 ```bash
 bun install
-bun run check        # lint + typecheck + test, all workspaces
-bun run format       # prettier
+bun run check        # lint + typecheck + test (all workspaces) + docs path check
+bun run format       # prettier (Markdown excluded on purpose)
 ```
 
 ## Docs index (read on demand)
@@ -41,3 +53,4 @@ bun run format       # prettier
 - `docs/development-workflow.md`: branch/commit flow, where each task type starts
 - `docs/module-guide.md`: module contract and how to create or consume one
 - `docs/token-optimization.md`: how to keep Claude Code sessions cheap in this repo
+- `docs/deployment.md`: production checklist and hosting options

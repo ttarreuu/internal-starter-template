@@ -20,7 +20,7 @@ Internal business apps: SaaS, CRM, inventory, booking, HR. Next.js 16 App Router
 
 ## Feature layout (copy `features/projects`)
 
-`schema.ts` (Zod) → `repository.ts` (interface + Prisma impl) → `service.ts` (pure rules, takes `actor`) → `server.ts` (wired instance) → `actions.ts` (`'use server'`) → `components/` → pages in `app/(app)/<feature>/`. Tests: `service.test.ts` with an in-memory repository.
+`schema.ts` (Zod) → `repository.ts` (interface + Prisma impl) → `service.ts` (pure rules, takes `actor`) → `server.ts` (wired instance) → `actions.ts` (`'use server'`) → `src/features/projects/components/` → pages in `app/(app)/<feature>/`. Tests: `service.test.ts` with an in-memory repository.
 
 ## Rules
 
@@ -53,3 +53,7 @@ bun run test         # vitest
 bun run build
 bun run db:migrate | db:deploy | db:seed | db:studio
 ```
+
+## Skills
+
+Task workflows in `.claude/skills/`: `new-api-endpoint`, `new-component`, `new-crud`, `new-page`, plus shared `review`, `run-tests`, `deploy-prep`. Use them instead of exploring the codebase for patterns.

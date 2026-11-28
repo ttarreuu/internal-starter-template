@@ -18,7 +18,8 @@
     "typecheck": "bun run --filter \"*\" typecheck",
     "test": "bun run --filter \"*\" test",
     "build": "bun run --filter \"./starters/*\" build",
-    "check": "bun run lint && bun run typecheck && bun run test"
+    "check": "bun run lint && bun run typecheck && bun run test",
+    "docs:check": "node scripts/check-docs.mjs"
   },
   "prettier": "@webscale/core/prettier",
   "devDependencies": {
