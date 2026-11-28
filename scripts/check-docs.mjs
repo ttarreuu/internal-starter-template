@@ -13,11 +13,29 @@ import { dirname, join, relative, sep } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
-const IGNORE_DIRS = new Set(['node_modules', '.git', 'dist', '.next', '.astro', '.tmp', 'coverage', 'generated']);
+const IGNORE_DIRS = new Set([
+  'node_modules',
+  '.git',
+  'dist',
+  '.next',
+  '.astro',
+  '.tmp',
+  'coverage',
+  'generated',
+]);
 const starters = readdirSync(join(root, 'starters')).map((s) => join(root, 'starters', s));
 
 /** Prefixes that legitimately don't exist in this repo. */
-const SKIP_PREFIXES = ['vendor/', 'node_modules/', 'dist/', '.next/', 'src/generated', 'http', '~/', '/'];
+const SKIP_PREFIXES = [
+  'vendor/',
+  'node_modules/',
+  'dist/',
+  '.next/',
+  'src/generated',
+  'http',
+  '~/',
+  '/',
+];
 const PATH_LIKE = /^[\w@.\-[\]()/]+$/;
 const HAS_EXTENSION = /\.(ts|tsx|mjs|js|json|md|astro|css|prisma|toml|svg|yml|yaml)$/;
 
