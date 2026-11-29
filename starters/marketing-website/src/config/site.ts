@@ -6,15 +6,19 @@ import type { SiteConfig } from '@webscale/core/seo';
 
 export const site: SiteConfig = {
   name: 'Nusantara Studio',
-  url: import.meta.env.SITE,
+  // Inlined at build time. Set NEXT_PUBLIC_APP_URL in the build environment (see .env.example).
+  url: process.env.NEXT_PUBLIC_APP_URL ?? 'http://localhost:3000',
   description: 'Jasa desain interior untuk rumah, kantor, dan ruang usaha di Jakarta.',
   locale: 'id-ID',
   // Add public/og.png (1200x630) and uncomment:
   // defaultOgImage: '/og.png',
 };
 
-/** Logo in public/ (e.g. '/images/logo.svg'). null shows the site name as text. */
-export const logo: { src: string; alt?: string } | null = null;
+/**
+ * Logo in public/, e.g. { src: '/images/logo.svg', width: 120, height: 32 } (intrinsic size,
+ * shown 32px tall). null shows the site name as text.
+ */
+export const logo: { src: string; alt?: string; width: number; height: number } | null = null;
 
 export const navigation = [
   { label: 'Tentang', href: '/#about' },

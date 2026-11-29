@@ -9,15 +9,15 @@ Judge the site from screenshots, not from the code. Code that builds can still l
 
 ## 1. Scope
 
-Default: every page changed in this task (check `git status`). "Review the whole site": every page in `src/pages/` except the `src/pages/api` routes.
+Default: every page changed in this task (check `git status`). "Review the whole site": every `page.tsx` under `src/app/` (dynamic routes: one example slug each).
 
 ## 2. Run the site
 
 ```bash
-bun run build && PORT=4400 HOST=localhost bun run start
+bun run build && PORT=4400 bun run start
 ```
 
-Use a free port. 4321 may already be taken by `bun run dev`. Don't stop processes you didn't start.
+Use a free port. 3000 may already be taken by `bun run dev`. Don't stop processes you didn't start.
 
 ## 3. Screenshot at 375, 768 and 1280px
 
@@ -79,7 +79,7 @@ Also check the menu: at 375px click the menu button and screenshot it open.
 
 ## 5. Fix, then re-check
 
-Fix in the lowest place that solves it: tokens in `src/styles/global.css` → shared primitives (`src/components/ui/`) → the section → the page. Follow the design rules in `CLAUDE.md`. Re-run the screenshots for the pages you changed and look again. Finish with `bun run build`.
+Fix in the lowest place that solves it: tokens in `src/app/globals.css` (font: `src/app/layout.tsx`) → shared primitives (`src/components/ui/`) → the section → the page. Follow the design rules in `CLAUDE.md`. Re-run the screenshots for the pages you changed and look again. Finish with `bun run build`.
 
 ## 6. Report
 

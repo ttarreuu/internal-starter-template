@@ -11,7 +11,6 @@ export const ignores = {
     '**/dist/**',
     '**/coverage/**',
     '**/.next/**',
-    '**/.astro/**',
     '**/.tmp/**',
     '**/vendor/**',
     '**/src/generated/**',

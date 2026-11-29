@@ -1,7 +1,7 @@
 # Webscale Internal Starter System
 
 Monorepo that produces customer projects. Not a customer project itself.
-Bun workspaces · TypeScript 6 · Node ≥ 22.12.
+Bun workspaces · TypeScript 6 · Node ≥ 22.12. Every starter is Next.js 16 (App Router) + React 19 + Tailwind 4: there is no other web framework.
 
 ## Layout
 
@@ -14,10 +14,20 @@ Bun workspaces · TypeScript 6 · Node ≥ 22.12.
 | `docs/` | Long-form docs (index below) | only when the task needs it |
 | `.claude/skills/` | Shared skills (copied into every generated project) + repo-only `new-module` | invoked per task |
 
+## Which starter
+
+| Project | Starter | Adds on top of Next.js |
+|---|---|---|
+| Company profile, landing page, portfolio, personal brand, restaurant/hotel, property, other content sites | `starters/marketing-website` | static pages, JSON content, contact form; no DB/auth |
+| Online store | `starters/ecommerce` | Prisma + Supabase Auth, cart, checkout, payments, admin |
+| SaaS, CRM, dashboard, internal system | `starters/web-application` | Prisma + Supabase Auth, RBAC, CRUD, audit log, notifications |
+
+Shared conventions: `src/app` routes, `@/*` → `src/*`, Server Components by default, `src/env.ts` + `.env.example`, `NEXT_PUBLIC_APP_URL` = public origin, public sites (marketing, ecommerce) map `@webscale/core/seo` onto Next `Metadata` in `src/lib/seo.ts`, kebab-case files with PascalCase component exports, same scripts (`dev`, `build`, `start`, `lint`, `typecheck`, `test`). UI: the marketing starter has its own small components (no shadcn); the other two use shadcn/ui. React code never goes into `core/`.
+
 ## Rules (always apply)
 
 1. Reuse before writing: check `core/src/*` and `modules/*` first. Promote code to core only when 2+ starters need it.
-2. `core/` must stay framework-agnostic: no React, Astro, Next or Prisma imports.
+2. `core/` must stay framework-agnostic: no React, Next or Prisma imports.
 3. Validate every external input with Zod (`parseInput`, `parseJsonBody` from `@webscale/core/validation`).
 4. Throw `AppError` in services; return responses via `handleApi` / `apiSuccess` / `apiError` (`@webscale/core/api`).
 5. Secrets only through env vars, validated with `createEnv`. Every new var goes into the package's `.env.example`.

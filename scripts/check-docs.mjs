@@ -18,7 +18,6 @@ const IGNORE_DIRS = new Set([
   '.git',
   'dist',
   '.next',
-  '.astro',
   '.tmp',
   'coverage',
   'generated',
@@ -37,7 +36,7 @@ const SKIP_PREFIXES = [
   '/',
 ];
 const PATH_LIKE = /^[\w@.\-[\]()/]+$/;
-const HAS_EXTENSION = /\.(ts|tsx|mjs|js|json|md|astro|css|prisma|toml|svg|yml|yaml)$/;
+const HAS_EXTENSION = /\.(ts|tsx|mjs|js|json|md|css|prisma|toml|svg|yml|yaml)$/;
 
 function walk(dir, out = []) {
   for (const entry of readdirSync(dir)) {
@@ -82,7 +81,7 @@ function bases(file) {
 function exists(base, path) {
   if (path.startsWith('@/')) {
     const p = join(base, 'src', path.slice(2));
-    return ['', '.ts', '.tsx', '/index.ts', '.astro'].some((ext) => existsSync(p + ext));
+    return ['', '.ts', '.tsx', '/index.ts'].some((ext) => existsSync(p + ext));
   }
   return existsSync(join(base, path));
 }

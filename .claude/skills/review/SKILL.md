@@ -16,7 +16,7 @@ description: Review code changes (the current git diff, a branch, or named files
 **Security & data**
 - External input (body, form, query, params, webhook) validated with Zod (`parseInput`, `parseJsonBody`, `safeParse`) before use.
 - Authorization inside the service/handler (`rbac.assert`, `assertOwnOrAny`, `requireApiUser(perm)`), not only by hiding UI or in a layout/proxy.
-- No secrets in code or in `NEXT_PUBLIC_*`/`PUBLIC_*`; new env vars are in `src/env.ts` (or `astro.config.mjs`) **and** `.env.example`.
+- No secrets in code or in `NEXT_PUBLIC_*`; new env vars are in `src/env.ts` **and** `.env.example`.
 - New tables: migration includes `ENABLE ROW LEVEL SECURITY`.
 - Error responses don't leak internals (use `AppError` + `handleApi`/`actionError`).
 - No open redirects (`safeRedirectPath`), no `dangerouslySetInnerHTML` except `serializeJsonLd`.

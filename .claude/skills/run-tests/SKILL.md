@@ -12,9 +12,9 @@ Run from the project root (in the Webscale monorepo: the repo root runs every pa
 | Step | Command | Notes |
 |---|---|---|
 | Lint | `bun run lint` | |
-| Types | `bun run typecheck` | Next.js starters also regenerate the Prisma client and route types |
+| Types | `bun run typecheck` | regenerates route types (and the Prisma client in web-application / ecommerce) |
 | Unit tests | `bun run test` | Vitest; one file: `bunx vitest run path/to/file.test.ts` |
-| Build | `bun run build` | catches errors the type checker misses (Astro/Next compile) |
+| Build | `bun run build` | catches errors the type checker misses (Next.js compile, prerendering) |
 
 In the monorepo, `bun run check` = lint + typecheck + test + docs-path check for all packages.
 

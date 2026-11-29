@@ -1,6 +1,6 @@
 /**
  * Contact form: validation, spam check and delivery.
- * Framework-free so it can be unit-tested; wired up in src/pages/api/contact.ts.
+ * Framework-free so it can be unit-tested; wired up in src/app/api/contact/route.ts.
  */
 import { AppError } from '@webscale/core/errors';
 import { formDataToObject, parseInput, schemas } from '@webscale/core/validation';
@@ -100,4 +100,33 @@ export async function submitContact(
   const message = parseInput(contactSchema, input);
   await delivery.send(message);
   return { delivered: true };
+}
+
+const FORM_CONTENT_TYPES = [
+  'application/x-www-form-urlencoded',
+  'multipart/form-data',
+  'text/plain',
+];
+
+/**
+ * CSRF guard for form posts: browsers can submit forms cross-site without CORS, so a form-encoded
+ * POST must come from this site (Origin host = request host). JSON requests need a CORS
+ * preflight for cross-site calls and are not affected.
+ */
+export function assertSameOriginForm(request: Request): void {
+  const contentType = (request.headers.get('content-type') ?? '').toLowerCase();
+  if (!FORM_CONTENT_TYPES.some((t) => contentType.startsWith(t))) return;
+  const origin = request.headers.get('origin');
+  const hosts = [request.headers.get('x-forwarded-host'), request.headers.get('host')]
+    .flatMap((h) => h?.split(',') ?? [])
+    .map((h) => h.trim().toLowerCase());
+  let originHost: string | undefined;
+  try {
+    originHost = origin ? new URL(origin).host.toLowerCase() : undefined;
+  } catch {
+    originHost = undefined;
+  }
+  if (!originHost || !hosts.includes(originHost)) {
+    throw AppError.forbidden('Cross-site form submissions are not allowed');
+  }
 }

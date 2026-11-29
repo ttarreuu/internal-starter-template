@@ -1,0 +1,49 @@
+[
+  {
+    "id": "kantor-maju-bersama",
+    "title": "Kantor PT Maju Bersama",
+    "summary": "Open office 300 m² dengan area kolaborasi dan ruang fokus.",
+    "client": "PT Maju Bersama",
+    "cover": "/images/placeholder.svg",
+    "tags": ["Kantor", "Renovasi"],
+    "date": "2026-08-15",
+    "featured": true,
+    "body": [
+      {
+        "heading": "Tantangan",
+        "paragraphs": [
+          "Kantor lama terasa sempit dan gelap, dengan banyak sekat yang menghambat kolaborasi."
+        ]
+      },
+      {
+        "heading": "Solusi",
+        "paragraphs": [
+          "Kami membuka denah, menambahkan pencahayaan alami, dan membagi area menjadi zona kolaborasi dan zona fokus."
+        ]
+      },
+      {
+        "heading": "Hasil",
+        "paragraphs": [
+          "Kapasitas meningkat 30% tanpa menambah luas, dan karyawan melaporkan suasana kerja yang lebih nyaman."
+        ]
+      }
+    ]
+  },
+  {
+    "id": "kopi-senja",
+    "title": "Kafe Kopi Senja",
+    "summary": "Kafe 80 m² dengan nuansa hangat dan area duduk fleksibel.",
+    "client": "Kopi Senja",
+    "cover": "/images/placeholder.svg",
+    "tags": ["Ruang Usaha"],
+    "date": "2026-05-02",
+    "featured": true,
+    "body": [
+      {
+        "paragraphs": [
+          "Desain menggabungkan material kayu, pencahayaan hangat, dan furnitur modular agar kafe dapat dipakai untuk acara komunitas."
+        ]
+      }
+    ]
+  }
+]

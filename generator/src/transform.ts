@@ -147,7 +147,7 @@ export function projectPackageJson(
     dependencies: sorted(dependencies),
     devDependencies: sorted(devDependencies),
   };
-  // Next.js starters rely on the monorepo root's `prettier` key; give projects their own.
+  // Starters rely on the monorepo root's `prettier` key; give projects their own.
   if (!('prettier' in starterPkg)) result.prettier = '@webscale/core/prettier';
   return result;
 }

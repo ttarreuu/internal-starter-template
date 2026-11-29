@@ -1,6 +1,6 @@
 /**
- * Framework-agnostic SEO helpers. Starters map `PageMeta` onto their own
- * head API (Astro <Seo> component, Next.js `Metadata`).
+ * Framework-agnostic SEO helpers. Starters map `PageMeta` onto Next.js `Metadata`
+ * (`src/lib/seo.ts` in each starter).
  */
 
 export interface SiteConfig {

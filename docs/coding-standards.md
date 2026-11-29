@@ -7,15 +7,23 @@ Lint and format rules are enforced by `core/configs/eslint.js` and `core/configs
 | Thing | Convention | Example |
 |---|---|---|
 | Files (TS) | kebab-case | `order-service.ts` |
-| React / Astro components | PascalCase file + export | `ProductCard.tsx`, `Hero.astro` |
+| React components | kebab-case file, PascalCase export | `product-card.tsx` → `ProductCard` |
 | Types, interfaces, classes | PascalCase, no `I` prefix | `PaymentProvider` |
 | Functions, variables | camelCase, verb-first for functions | `createOrder`, `isActive` |
 | Constants | UPPER_SNAKE only for true constants | `ERROR_STATUS` |
 | Zod schemas | camelCase + `Schema` | `createProductSchema` |
-| Env vars | UPPER_SNAKE; client-exposed vars use the framework prefix | `NEXT_PUBLIC_SUPABASE_URL`, `PUBLIC_SITE_URL` |
+| Env vars | UPPER_SNAKE; client-exposed vars use the `NEXT_PUBLIC_` prefix | `NEXT_PUBLIC_SUPABASE_URL`, `CONTACT_WEBHOOK_URL` |
 | DB tables / Prisma models | PascalCase singular model, `@@map` snake_case plural | `model OrderItem` → `order_items` |
 
-## Feature file layout (Next.js starters)
+## Next.js conventions (all starters)
+
+- Server Components by default; `'use client'` only on small interactive leaves.
+- Routes in `src/app/`; route files stay thin (read params, call a service or content getter, render).
+- Metadata via `export const metadata` / `generateMetadata`; public sites build it with `pageMetadata()` from `src/lib/seo.ts`.
+- Env through `src/env.ts` (`createEnv`), never `process.env` in feature code (exception: `NEXT_PUBLIC_*` values that must be inlined into client code).
+- Images via `next/image`, links via `next/link`, fonts via `next/font`.
+
+## Feature file layout (web-application, ecommerce)
 
 ```text
 src/features/<feature>/
@@ -46,7 +54,7 @@ API routes (`app/api/**/route.ts`) are thin: `handleApi(async () => service.x(aw
 ## Components
 
 - Props typed with an exported interface. No `any`.
-- Content comes in through props (or content collections); no hardcoded customer copy inside reusable components.
+- Content comes in through props; no hardcoded customer copy inside reusable components.
 - Generic enough for 2–3 known use cases, not more. Prefer a new variant over a dozen boolean props.
 
 ## Testing (Vitest)

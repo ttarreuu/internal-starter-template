@@ -1,5 +1,5 @@
 /**
- * Authentication contract shared by the Next.js starters.
+ * Authentication contract shared by the web-application and ecommerce starters.
  * Feature code depends on AuthProvider; the Supabase implementation is in ./supabase.ts.
  */
 import { schemas } from '@webscale/core/validation';

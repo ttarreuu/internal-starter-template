@@ -42,6 +42,10 @@ describe.each(STARTER_IDS)('generate %s', (starterId) => {
     expect(pkg.name).toBe('acme-test');
     expect(pkg.dependencies['@webscale/core']).toBe('workspace:*');
     expect(pkg.workspaces).toEqual(['vendor/*']);
+    // Every starter is Next.js; nothing from the old Astro marketing starter may come back.
+    expect(pkg.dependencies.next).toBeDefined();
+    expect(pkg.scripts.build).toContain('next build');
+    expect(JSON.stringify(pkg)).not.toMatch(/astro/i);
     expect(findMonorepoLeaks(target)).toEqual([]);
     expect(existsSync(join(target, 'node_modules'))).toBe(false);
     expect(existsSync(join(target, 'webscale.starter.json'))).toBe(false);

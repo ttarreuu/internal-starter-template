@@ -1,6 +1,6 @@
 /**
  * API response convention, built on the Web `Response` type so it works in
- * Next.js route handlers, Astro endpoints and any fetch-based runtime.
+ * Next.js route handlers and any fetch-based runtime.
  *
  * Success: { ok: true, data, meta? }
  * Failure: { ok: false, error: { code, message, details? } }

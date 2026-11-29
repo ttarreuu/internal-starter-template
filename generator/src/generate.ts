@@ -45,7 +45,6 @@ export interface GenerateResult {
 const SKIP_NAMES = new Set([
   'node_modules',
   '.next',
-  '.astro',
   'dist',
   'coverage',
   '.turbo',
@@ -84,7 +83,7 @@ function listSourceFiles(dir: string, out: string[] = []): string[] {
     if (SKIP_NAMES.has(entry) || entry === 'generated') continue;
     const full = join(dir, entry);
     if (statSync(full).isDirectory()) listSourceFiles(full, out);
-    else if (/\.(ts|tsx|astro|mjs)$/.test(entry)) out.push(full);
+    else if (/\.(ts|tsx|mjs)$/.test(entry)) out.push(full);
   }
   return out;
 }

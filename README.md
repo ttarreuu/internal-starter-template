@@ -1,6 +1,6 @@
 # Webscale.id Internal Starter System
 
-Foundation for building Webscale.id customer projects: shared core, reusable modules, three starters, a project generator, and a Claude Code instruction system.
+Foundation for building Webscale.id customer projects: shared core, reusable modules, three Next.js starters, a project generator, and a Claude Code instruction system. All starters use Next.js (App Router) + React + Tailwind CSS; there is no second web framework to learn or maintain.
 
 ## Requirements
 
@@ -16,7 +16,7 @@ bun run new                                   # interactive menu: type, name, fo
 bun run new -- ../acme-store --type ecommerce --name "Acme Store" --yes
 ```
 
-Types: `marketing` (Astro company profile / landing / portfolio), `webapp` (Next.js SaaS / CRM / internal system), `ecommerce` (Next.js store). The result is an independent repo with its own `CLAUDE.md`, skills, docs and vendored foundation. See `generator/README.md`.
+Types: `marketing` (company profile, landing page, portfolio and other content sites), `webapp` (SaaS / CRM / internal system), `ecommerce` (online store). The result is an independent repo with its own `CLAUDE.md`, skills, docs and vendored foundation. See `generator/README.md`.
 
 ## Working on the starter system
 
@@ -34,7 +34,7 @@ Start with `CLAUDE.md` (rules + index) and `docs/development-workflow.md`.
 |---|---|
 | `core/` | Framework-agnostic foundation: errors, API envelope, validation, env, SEO, utils, design tokens, shared configs |
 | `modules/` | Reusable feature modules: auth, rbac, audit-log, notification, payment, inventory |
-| `starters/marketing-website` | Astro + Tailwind: company profile, landing page, portfolio |
+| `starters/marketing-website` | Next.js + Tailwind, static pages: company profile, landing page, portfolio, restaurant/hotel, property |
 | `starters/web-application` | Next.js + shadcn/ui + Prisma + Supabase Auth: dashboards, CRUD, RBAC, audit, notifications |
 | `starters/ecommerce` | Next.js + shadcn/ui + Prisma + Supabase Auth: catalog, cart, checkout, payments, orders, admin |
 | `generator/` | `create-webscale` CLI for new customer projects |
@@ -51,6 +51,7 @@ Start with `CLAUDE.md` (rules + index) and `docs/development-workflow.md`.
 | 4 | E-commerce starter | done |
 | 5 | Claude Code skills and CLAUDE.md hierarchy | done |
 | 6 | Project generator | done |
+| 7 | Next.js only: marketing starter migrated from Astro | done |
 
 Known gaps (by design, add per project): live verification against a real Supabase project, product image upload, payment gateway implementations (guide in `modules/payment/README.md`), publishing the generator for `bun create`.
 

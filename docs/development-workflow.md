@@ -34,8 +34,8 @@ Then create the customer's GitHub repo and push. Open the project in Claude Code
 
 | Task | Skill (starter) | Reference implementation |
 |---|---|---|
-| New page | `new-page` (all) | marketing `src/pages/portfolio/[slug].astro`, web app `src/app/(app)/dashboard/page.tsx` |
-| Reusable component | `new-component` (web app), `new-section` (marketing) | `src/components/data-table.tsx`, `src/components/sections/Pricing.astro` |
+| New page | `new-page` (all) | marketing `src/app/portfolio/[slug]/page.tsx`, web app `src/app/(app)/dashboard/page.tsx` |
+| Reusable component | `new-component` (web app), `new-section` (marketing) | `src/components/data-table.tsx`, `src/components/sections/pricing.tsx` |
 | CRUD resource | `new-crud` (web app), `new-admin-crud` (e-commerce) | `src/features/projects/`, `src/features/catalog/admin.ts` |
 | API endpoint | `new-api-endpoint` (web app, e-commerce) | `src/app/api/projects/route.ts` |
 | Payment gateway | `add-payment-provider` (e-commerce) | `modules/payment/README.md` |

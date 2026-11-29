@@ -1,7 +1,7 @@
 /*
  * Webscale design tokens (Tailwind CSS v4).
- * Variable names follow shadcn/ui, so the same tokens drive the Astro starter
- * and the shadcn components in the Next.js starters.
+ * Variable names follow shadcn/ui, so the same tokens drive the marketing starter's hand-written
+ * components and the shadcn/ui components in the web-application and ecommerce starters.
  *
  * Usage (after `@import "tailwindcss";`):  @import "@webscale/core/theme.css";
  * Per customer: override the :root variables in the project's own CSS. Don't edit this file there.

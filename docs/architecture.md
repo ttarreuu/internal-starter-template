@@ -19,13 +19,19 @@ starters/*  ──depends on──►  modules/  ──depends on──►  core
 
 - One place to fix a shared bug: core and modules are tested once and used by every starter.
 - Starters consume `@webscale/core` / `@webscale/modules` as workspace packages, so their imports match what customer projects use.
-- No build step: packages export TypeScript source. Next.js compiles it via `transpilePackages`; Astro/Vite and Vitest handle TS natively.
+- No build step: packages export TypeScript source. Next.js compiles it via `transpilePackages`; Vitest handles TS natively.
+
+## One framework: Next.js
+
+All three starters use Next.js (App Router) + React + Tailwind CSS, with the same config shape (`next.config.ts`, `eslint.config.mjs` on `eslint-config-next` + core rules, `postcss.config.mjs`, `tsconfig.json`, `vitest.config.ts`), the same scripts and the same `src/` conventions. One framework means one set of skills, docs and review rules, and developers move between project types without relearning. The marketing starter was Astro until it was migrated; its pages are still prerendered to static HTML, so the content-site performance profile is unchanged.
 
 ## Why UI is not in core
 
-Astro (marketing) and Next.js/React (e-commerce, web app) can't share components without adding a React runtime to static sites. They share **design tokens** instead (`core/theme.css`, shadcn-compatible variables), so all starters look consistent and are re-branded the same way: override `:root` variables.
+`core` stays framework-agnostic (it also runs in modules and tests), so React components don't go there. Starters share **design tokens** instead (`core/theme.css`, shadcn-compatible variables), so all starters look consistent and are re-branded the same way: override `:root` variables.
 
-## Code shared between the two Next.js starters
+The marketing starter deliberately doesn't use shadcn/ui or Radix: content sites need a few sections and primitives (`starters/marketing-website/src/components/`), not an app component kit, and a smaller dependency tree keeps them fast and easy to restyle per customer. If a marketing project needs an app-style widget, copy the shadcn component in for that project.
+
+## Code shared between web-application and ecommerce
 
 web-application and ecommerce have identical copies of the Next.js glue: `src/components/ui` (shadcn), `src/components/{form,data-table,pagination,url-filters,page-header,forbidden}.tsx`, `src/lib/{db,supabase,action,audit}.ts`, the proxy pattern and the auth pages. This is deliberate: each customer project gets exactly one starter, React/Next code can't live in `core`, and a shared "next-foundation" package would couple every customer project to it.
 Rule: fix a bug in one copy → apply the same fix to the other in the same PR. Framework-free logic belongs in `core`/`modules` instead.
@@ -52,7 +58,7 @@ Imports stay identical (`@webscale/core/api`). The project has no link back to t
 
 | Starter | Framework | Data | Auth | UI |
 |---|---|---|---|---|
-| marketing-website | Astro (static, endpoints for forms) | Content collections (CMS-ready) | n/a | `.astro` sections + Tailwind |
+| marketing-website | Next.js App Router (all pages prerendered; one route handler for the contact form) | JSON content validated with Zod (CMS-ready) | n/a | own sections + primitives, Tailwind |
 | web-application | Next.js App Router | PostgreSQL + Prisma | Supabase Auth + Prisma RBAC | shadcn/ui |
 | ecommerce | Next.js App Router | PostgreSQL + Prisma | Supabase Auth | shadcn/ui |
 
@@ -60,6 +66,7 @@ Supabase is used for Auth and Storage; the database is plain PostgreSQL through 
 
 ## Version pins (and why)
 
-- TypeScript `~6.0`: typescript-eslint and @astrojs/check don't support TS 7 yet.
+- TypeScript `~6.0`: typescript-eslint doesn't support TS 7 yet.
 - Prisma `7.10.x`: latest stable; the npm `latest` tag pointed at an 8.0 RC when this was set up.
-- Node ≥ 22.12: required by Astro 7 and Vitest 5.
+- Next.js `16.4.x` and React `19.3.x`: pinned to the same exact versions in all three starters; upgrade them together.
+- Node ≥ 22.12: required by Vitest 5.

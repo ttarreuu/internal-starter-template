@@ -1,6 +1,7 @@
 import { AppError } from '@webscale/core/errors';
 import { describe, expect, it, vi } from 'vitest';
 import {
+  assertSameOriginForm,
   readContactRequest,
   resolveDelivery,
   submitContact,
@@ -96,5 +97,45 @@ describe('readContactRequest', () => {
       body: '{bad',
     });
     await expect(readContactRequest(request)).rejects.toMatchObject({ code: 'BAD_REQUEST' });
+  });
+});
+
+describe('assertSameOriginForm', () => {
+  const form = (headers: Record<string, string>) =>
+    new Request('http://localhost:3000/api/contact', {
+      method: 'POST',
+      headers: { 'content-type': 'application/x-www-form-urlencoded', ...headers },
+      body: 'name=A',
+    });
+
+  it('allows same-origin form posts (also behind a proxy)', () => {
+    expect(() =>
+      assertSameOriginForm(form({ origin: 'https://studio.co.id', host: 'studio.co.id' })),
+    ).not.toThrow();
+    expect(() =>
+      assertSameOriginForm(
+        form({
+          origin: 'https://studio.co.id',
+          host: '10.0.0.5:3000',
+          'x-forwarded-host': 'studio.co.id',
+        }),
+      ),
+    ).not.toThrow();
+  });
+
+  it('rejects cross-site and origin-less form posts', () => {
+    expect(() =>
+      assertSameOriginForm(form({ origin: 'https://evil.example', host: 'studio.co.id' })),
+    ).toThrow(AppError);
+    expect(() => assertSameOriginForm(form({ host: 'studio.co.id' }))).toThrow(AppError);
+  });
+
+  it('ignores JSON requests', () => {
+    const request = new Request('http://x/api/contact', {
+      method: 'POST',
+      headers: { 'content-type': 'application/json', origin: 'https://other.example' },
+      body: '{}',
+    });
+    expect(() => assertSameOriginForm(request)).not.toThrow();
   });
 });
