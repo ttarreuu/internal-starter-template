@@ -22,12 +22,12 @@ export default async function ContactPage() {
       <Section title="Hubungi Kami" description="Isi formulir di bawah atau hubungi kami langsung.">
         <ul className="mx-auto grid max-w-2xl gap-4 text-center sm:grid-cols-3">
           <li>
-            <a className="text-primary hover:underline" href={`mailto:${contact.email}`}>
+            <a className="inline-flex min-h-11 items-center text-primary hover:underline" href={`mailto:${contact.email}`}>
               {contact.email}
             </a>
           </li>
           <li>
-            <a className="text-primary hover:underline" href={`https://wa.me/${contact.whatsapp}`}>
+            <a className="inline-flex min-h-11 items-center text-primary hover:underline" href={`https://wa.me/${contact.whatsapp}`}>
               {contact.phone}
             </a>
           </li>

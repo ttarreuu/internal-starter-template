@@ -3,28 +3,28 @@
     "id": "residential",
     "title": "Interior Rumah",
     "description": "Desain ruang tamu, kamar, dan dapur yang nyaman dan sesuai gaya hidup Anda.",
-    "icon": "🏠",
+    "icon": "home",
     "order": 1
   },
   {
     "id": "office",
     "title": "Interior Kantor",
     "description": "Ruang kerja yang produktif, rapi, dan mencerminkan identitas perusahaan.",
-    "icon": "🏢",
+    "icon": "building",
     "order": 2
   },
   {
     "id": "commercial",
     "title": "Ruang Usaha",
     "description": "Kafe, toko, dan showroom yang menarik pelanggan dan mudah dioperasikan.",
-    "icon": "☕",
+    "icon": "store",
     "order": 3
   },
   {
     "id": "renovation",
     "title": "Renovasi",
     "description": "Pendampingan renovasi dari perencanaan hingga serah terima.",
-    "icon": "🛠️",
+    "icon": "wrench",
     "order": 4
   }
 ]

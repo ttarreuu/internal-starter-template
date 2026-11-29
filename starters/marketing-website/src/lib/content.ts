@@ -17,7 +17,7 @@ export const serviceSchema = z.object({
   id,
   title: z.string(),
   description: z.string(),
-  /** Emoji or short text icon. Replace with an icon set if the design needs it. */
+  /** Icon name from `src/components/ui/icon.tsx` (e.g. `home`), or a short text/emoji fallback. */
   icon: z.string().optional(),
   order: z.number().default(0),
 });

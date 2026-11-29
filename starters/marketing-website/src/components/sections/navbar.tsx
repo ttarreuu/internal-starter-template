@@ -60,7 +60,7 @@ export function Navbar() {
       >
         <Link
           href="/"
-          className="flex shrink-0 items-center gap-2 text-lg font-bold tracking-tight"
+          className="flex min-h-11 shrink-0 items-center gap-2 text-lg font-bold tracking-tight"
         >
           {logo ? (
             <Image

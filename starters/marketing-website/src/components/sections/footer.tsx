@@ -13,10 +13,10 @@ export function Footer() {
 
         <nav aria-label="Footer">
           <p className="text-sm font-semibold">Menu</p>
-          <ul className="mt-3 space-y-2 text-sm text-muted-foreground">
+          <ul className="mt-2 text-sm text-muted-foreground sm:mt-3 sm:space-y-2">
             {navigation.map((item) => (
               <li key={item.href}>
-                <Link href={item.href} className="hover:text-foreground">
+                <Link href={item.href} className="inline-flex min-h-11 items-center hover:text-foreground sm:min-h-0">
                   {item.label}
                 </Link>
               </li>
@@ -26,28 +26,28 @@ export function Footer() {
 
         <div>
           <p className="text-sm font-semibold">Kontak</p>
-          <ul className="mt-3 space-y-2 text-sm text-muted-foreground">
+          <ul className="mt-2 text-sm text-muted-foreground sm:mt-3 sm:space-y-2">
             <li>
-              <a href={`mailto:${contact.email}`} className="hover:text-foreground">
+              <a href={`mailto:${contact.email}`} className="inline-flex min-h-11 items-center hover:text-foreground sm:min-h-0">
                 {contact.email}
               </a>
             </li>
             <li>
-              <a href={`https://wa.me/${contact.whatsapp}`} className="hover:text-foreground">
+              <a href={`https://wa.me/${contact.whatsapp}`} className="inline-flex min-h-11 items-center hover:text-foreground sm:min-h-0">
                 {contact.phone}
               </a>
             </li>
-            <li>{contact.address}</li>
+            <li className="py-3 sm:py-0">{contact.address}</li>
           </ul>
           {socials.length > 0 && (
-            <ul className="mt-4 flex gap-4 text-sm">
+            <ul className="mt-2 flex gap-6 text-sm sm:mt-4 sm:gap-4">
               {socials.map((s) => (
                 <li key={s.href}>
                   <a
                     href={s.href}
                     rel="noopener"
                     target="_blank"
-                    className="text-muted-foreground hover:text-foreground"
+                    className="inline-flex min-h-11 items-center text-muted-foreground hover:text-foreground sm:min-h-0"
                   >
                     {s.label}
                   </a>
@@ -57,7 +57,7 @@ export function Footer() {
           )}
         </div>
       </div>
-      <div className="border-t border-border py-6 text-center text-xs text-muted-foreground">
+      <div className="border-t border-border px-4 pt-6 pb-24 text-center text-xs text-muted-foreground sm:pb-6">
         © {year} {site.name}. All rights reserved.
       </div>
     </footer>

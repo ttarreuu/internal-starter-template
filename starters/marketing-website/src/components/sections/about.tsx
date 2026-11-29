@@ -40,7 +40,7 @@ export function About({ eyebrow, title, paragraphs, stats = [], image }: AboutPr
             ))}
           </div>
           {stats.length > 0 && (
-            <dl className="mt-10 grid grid-cols-2 gap-4 sm:grid-cols-3">
+            <dl className="mt-10 grid grid-cols-2 gap-4 sm:grid-cols-3 [&>:last-child:nth-child(odd)]:col-span-2 sm:[&>:last-child:nth-child(odd)]:col-span-1">
               {stats.map((s) => (
                 <div
                   key={s.label}

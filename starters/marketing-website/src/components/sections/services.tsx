@@ -1,3 +1,4 @@
+import { Icon, isIconName } from '@/components/ui/icon';
 import { Section, type SectionHeading } from '@/components/ui/section';
 import { revealDelay } from '@/lib/utils';
 
@@ -22,10 +23,10 @@ export function Services({ items, ...heading }: ServicesProps) {
             <div className="h-full rounded-2xl border border-border bg-card p-6 shadow-sm transition-all duration-300 hover:-translate-y-1 hover:border-primary/40 hover:shadow-lg">
               {item.icon && (
                 <div
-                  className="mb-5 flex size-12 items-center justify-center rounded-xl bg-primary/10 text-2xl"
+                  className="mb-5 flex size-12 items-center justify-center rounded-xl bg-primary/10 text-2xl text-primary"
                   aria-hidden="true"
                 >
-                  {item.icon}
+                  {isIconName(item.icon) ? <Icon name={item.icon} className="size-6" /> : item.icon}
                 </div>
               )}
               <h3 className="text-lg font-semibold">{item.title}</h3>

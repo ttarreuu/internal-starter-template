@@ -35,7 +35,7 @@ export function Pricing({
 }: PricingProps) {
   return (
     <Section id="pricing" {...heading}>
-      <ul className="grid items-stretch gap-6 lg:grid-cols-3">
+      <ul className="mx-auto grid max-w-md items-stretch gap-6 lg:max-w-none lg:grid-cols-3">
         {plans.map((plan, i) => (
           <li key={plan.id} data-reveal style={revealDelay(i * 100)}>
             <div
@@ -55,14 +55,14 @@ export function Pricing({
               {plan.description && (
                 <p className="mt-1 text-sm text-muted-foreground">{plan.description}</p>
               )}
-              <p className="mt-6">
-                <span className="text-3xl font-bold">
+              <p className="mt-6 flex flex-wrap items-baseline gap-x-1.5">
+                <span className="text-3xl font-bold whitespace-nowrap">
                   {plan.price !== undefined
                     ? formatMoney(plan.price, currency, locale)
                     : plan.priceLabel}
                 </span>
                 {plan.period && (
-                  <span className="text-sm text-muted-foreground"> {plan.period}</span>
+                  <span className="text-sm whitespace-nowrap text-muted-foreground">{plan.period}</span>
                 )}
               </p>
               <ul className="mt-6 flex-1 space-y-3 text-sm">
